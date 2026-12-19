@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AnimeX Royal — Registro de Interesse · Alpha Fechada 20/12/2026</title>
+<meta name="description" content="Registro de interesse para a Alpha Fechada do AnimeX Royal, dia 20/12/2026.">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(1200px 600px at 50% -10%,#4b1d6e 0%,#1b0f2e 55%,#12081f 100%);color:#fff7fb;min-height:100vh}
+  .wrap{max-width:640px;margin:0 auto;padding:28px 18px 48px}
+  .badge{display:inline-block;background:linear-gradient(90deg,#ff5fa2,#b45cff);color:#fff;font-weight:700;font-size:13px;letter-spacing:.06em;padding:6px 14px;border-radius:999px;text-transform:uppercase}
+  h1{font-size:34px;line-height:1.15;margin:16px 0 6px}
+  h1 .gold{color:#ffd166}
+  .sub{color:#e9d5ff;font-size:16px;line-height:1.5;margin:0 0 8px}
+  .date{color:#ffb3d1;font-weight:700}
+  .card{background:rgba(255,255,255,.06);border:1px solid rgba(255,179,209,.35);border-radius:20px;padding:22px 20px;margin-top:22px;backdrop-filter:blur(6px)}
+  label{display:block;font-weight:600;font-size:14px;margin:16px 0 6px}
+  label:first-child{margin-top:0}
+  .req{color:#ff8fbf}
+  input,select,textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px solid rgba(255,179,209,.4);background:rgba(18,8,31,.65);color:#fff;font-size:16px}
+  input:focus,select:focus,textarea:focus{outline:2px solid #ff5fa2;border-color:transparent}
+  textarea{min-height:96px;resize:vertical}
+  button{width:100%;margin-top:24px;padding:16px;border:0;border-radius:14px;font-size:17px;font-weight:800;color:#2a0a1e;background:linear-gradient(90deg,#ffd166,#ff5fa2);cursor:pointer}
+  button:active{transform:scale(.99)}
+  .privacy{font-size:13px;color:#d8b4fe;line-height:1.5;margin-top:14px;text-align:center}
+  .msg{display:none;margin-top:18px;padding:14px 16px;border-radius:12px;font-size:15px;line-height:1.5}
+  .msg.ok{display:block;background:rgba(46,204,113,.16);border:1px solid rgba(46,204,113,.6)}
+  .msg.warn{display:block;background:rgba(255,209,102,.14);border:1px solid rgba(255,209,102,.65)}
+  .back{display:inline-block;margin-top:22px;color:#ffb3d1;text-decoration:none;font-weight:600}
+  footer{margin-top:34px;text-align:center;color:#b794d9;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">🌸 AnimeX Royal</span>
+  <h1>Registro de Interesse<br><span class="gold">Alpha Fechada</span></h1>
+  <p class="sub">Quer testar o AnimeX Royal antes de todo mundo? Deixa teu interesse aqui.</p>
+  <p class="sub date">📅 Alpha Fechada · 20/12/2026 · Alpha 0.1.0</p>
+
+  <form class="card" id="registroForm" novalidate>
+    <label for="nome">Nome <span class="req">*</span></label>
+    <input id="nome" name="nome" type="text" autocomplete="name" required placeholder="Teu nome ou apelido">
+
+    <label for="email">E-mail <span class="req">*</span></label>
+    <input id="email" name="email" type="email" autocomplete="email" required placeholder="voce@email.com">
+
+    <label for="idade">Idade</label>
+    <input id="idade" name="idade" type="number" min="5" max="120" inputmode="numeric" placeholder="Ex.: 18">
+
+    <label for="discord">Discord / usuário</label>
+    <input id="discord" name="discord" type="text" placeholder="Ex.: teuusuario">
+
+    <label for="plataforma">Plataforma preferida</label>
+    <select id="plataforma" name="plataforma">
+      <option value="">Seleciona…</option>
+      <option>Android</option>
+      <option>iPhone / iOS</option>
+      <option>PC / Navegador</option>
+      <option>Tanto faz</option>
+    </select>
+
+    <label for="experiencia">Já jogou jogo tipo Clash Royale ou de defender torre?</label>
+    <select id="experiencia" name="experiencia">
+      <option value="">Seleciona…</option>
+      <option>Sim, jogo bastante</option>
+      <option>Sim, já joguei um pouco</option>
+      <option>Não, seria a primeira vez</option>
+    </select>
+
+    <label for="mensagem">Mensagem / interesse</label>
+    <textarea id="mensagem" name="mensagem" placeholder="Conta pra gente por que tu quer entrar na Alpha…"></textarea>
+
+    <button type="submit">Quero entrar na Alpha 🌸</button>
+    <p class="privacy">🔒 Tuas respostas vão só para a equipe do AnimeX Royal (controle do Gabriel). Nada é publicado nem compartilhado com outras pessoas.</p>
+    <div class="msg" id="msg" role="status"></div>
+  </form>
+
+  <a class="back" href="./">← Voltar para o site do AnimeX Royal</a>
+  <footer>Desenvolvimento KRAZION STUDIOS</footer>
+</div>
+
+<script>
+/*
+  PONTO DE LIGAÇÃO DO DESTINO PRIVADO (sem Firebase)
+  ---------------------------------------------------
+  Quando o destino privado do Gabriel (Google Forms + planilha privada)
+  estiver pronto, preencher:
+    destino: URL de envio do formulário (…/formResponse)
+    campos:  IDs entry.* de cada campo, na mesma ordem dos nomes abaixo.
+  Enquanto "destino" estiver vazio, a página NÃO finge que recebeu:
+  ela avisa o visitante que o registro abre em 20/12/2026.
+*/
+var REGISTRO_CONFIG = {
+  destino: "",
+  campos: {
+    nome: "",
+    email: "",
+    idade: "",
+    discord: "",
+    plataforma: "",
+    experiencia: "",
+    mensagem: ""
+  }
+};
+
+function enviarParaDestino(dados) {
+  var corpo = new URLSearchParams();
+  Object.keys(REGISTRO_CONFIG.campos).forEach(function (chave) {
+    var entry = REGISTRO_CONFIG.campos[chave];
+    if (entry) corpo.append(entry, dados[chave] || "");
+  });
+  return fetch(REGISTRO_CONFIG.destino, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: corpo.toString()
+  });
+}
+
+document.getElementById("registroForm").addEventListener("submit", function (ev) {
+  ev.preventDefault();
+  var msg = document.getElementById("msg");
+  var dados = {};
+  ["nome","email","idade","discord","plataforma","experiencia","mensagem"].forEach(function (id) {
+    dados[id] = document.getElementById(id).value.trim();
+  });
+
+  if (!dados.nome || !dados.email || dados.email.indexOf("@") < 1) {
+    msg.className = "msg warn";
+    msg.textContent = "Preenche nome e um e-mail válido pra gente conseguir te chamar. 🌸";
+    return;
+  }
+
+  if (!REGISTRO_CONFIG.destino) {
+    msg.className = "msg warn";
+    msg.textContent = "O registro de interesse abre dia 20/12/2026. Volta aqui nessa data pra garantir teu lugar na Alpha Fechada! 🌸";
+    return;
+  }
+
+  enviarParaDestino(dados).then(function () {
+    msg.className = "msg ok";
+    msg.textContent = "Interesse registrado, " + dados.nome + "! 🌸 Fica de olho no teu e-mail para a Alpha Fechada de 20/12/2026.";
+    document.getElementById("registroForm").reset();
+  }).catch(function () {
+    msg.className = "msg warn";
+    msg.textContent = "Algo falhou no envio. Tenta de novo em instantes, por favor.";
+  });
+});
+</script>
+</body>
+</html>
