@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Acessibilidade — AnimeX Royal</title>
+<meta name="description" content="Compromisso de acessibilidade do site do AnimeX Royal.">
+<meta name="theme-color" content="#07030d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07030d;--panel:#150a26;--line:rgba(212,175,55,.35);--gold:#e8c15a;--pink:#f9a8d4;--text:#f5eefc;--muted:#c4b5d9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Outfit,system-ui,sans-serif;line-height:1.65}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;background:var(--gold);color:#1a0b2e;padding:10px 14px;border-radius:10px;z-index:5}
+.wrap{width:min(820px,100% - 36px);margin-inline:auto;padding:44px 0 64px}
+.brand{font-family:Cinzel,serif;color:var(--gold);font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:.85rem}
+h1{font-family:Cinzel,serif;line-height:1.15;margin:.35em 0 .2em;font-size:clamp(1.9rem,6vw,2.8rem)}
+h2{font-family:Cinzel,serif;color:var(--pink);margin-top:1.6em;font-size:1.25rem}
+p,li{color:var(--muted)}strong{color:var(--text)}a{color:var(--gold)}a:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:24px}
+.date{color:var(--pink);font-weight:700}footer{margin-top:40px;border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:.95rem}
+footer a{display:inline-block;padding:6px 2px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<main class="wrap" id="conteudo">
+<p class="brand">AnimeX Royal</p>
+<h1>Acessibilidade</h1>
+<p class="date">Atualizado em 26/12/2026</p>
+<div class="card">
+
+<p>Queremos que o site do AnimeX Royal funcione para o maior número de pessoas, inclusive em celular simples.</p>
+<h2>O que já fazemos</h2>
+<p>Textos em português, imagens com texto alternativo, botões e vídeos com rótulos para leitor de tela, foco visível ao navegar por teclado, respeito à preferência de reduzir movimento e layout que se adapta à tela.</p>
+<h2>Limites conhecidos</h2>
+<p>Vídeos ainda podem não ter legenda completa. O formulário de registro é do Google e segue a acessibilidade dele.</p>
+<h2>Achou uma barreira?</h2>
+<p>Avise pelos canais oficiais públicos do AnimeX Royal, incluindo o canal <a href="https://www.youtube.com/@animexroyalofc" target="_blank" rel="noopener">AnimeX Royal Oficial no YouTube</a>, dizendo a página e o problema. Vamos corrigir o que estiver ao nosso alcance.</p>
+
+</div>
+<footer><nav aria-label="Documentação do site"><a href="privacidade.html">Privacidade</a> · <a href="termos.html">Termos</a> · <a href="cookies.html">Cookies e armazenamento</a> · <a href="acessibilidade.html">Acessibilidade</a></nav><p><a href="./">← Voltar para a página inicial</a></p></footer>
+</main>
+</body>
+</html>
