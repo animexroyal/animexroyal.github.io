@@ -396,6 +396,8 @@ footer{border-top:1px solid var(--line);background:#050209;position:relative;z-i
 <script src="assets/site-assets-5.js"></script>
 <script src="assets/site-assets-6.js"></script>
 <script src="assets/site-assets-7.js"></script>
+<script src="assets/site-cartas-molduras.js"></script>
+<script src="assets/site-arenas-novas.js"></script>
 <script>
 /* ================= dados oficiais ================= */
 var TAB_GROUPS=[
@@ -405,32 +407,7 @@ var TAB_GROUPS=[
 ["Alpha Fechada",[["registro","Registro"],["download","Acesso à Alpha"]]]];
 var TABS=[];TAB_GROUPS.forEach(function(g){g[1].forEach(function(t){TABS.push(t)})});
 
-var DESTAQUES_CARTAS=[
-["Sakura","🌸","Protagonista","Acima de todos: a maga nascida de uma pétala viva de Sylvaris, centro da jornada pelas ilhas."],
-["Ayumi","🗡","Protagonista","Assassina de cabelos pretos e olhos vermelhos, melhor amiga da Sakura e guia de quem chega ao reino."],
-["Akira","⚔","Protagonista","Espadachim teimoso, mestre da lâmina e do silêncio. Não confundir com Kira."],
-["Rin","☠","Mítica","Herdeira da Mana Sakura aprisionada por Nocthar. Veneno em área e Mana Sakura para quem luta ao lado dela."],
-["Dragão Sakura","🐉","Mítica","Voador guardião das raízes do céu, lançando fogo rosa de energia Sakura pela boca."],
-["Canhão Sakura","🌸","Mítica · Construção","Construção defensiva de base fixa: só o cano gira mirando, com bala de pétalas em área."],
-["Exército Sombrio","👻","Mítica","Legião de 5 esqueletinhos corpo a corpo e 5 fantasmas que atravessam o campo e explodem ao encostar."],
-["Gabriel","👑","Lendária · Suporte","Rei da Cidade Celeste. Aura de luz protege e fortalece um aliado; ele não ataca torre nem construção."],
-["Kai","🛸","Lendária","Soberania Digital: drone holográfico dourado persegue, acerta e marca o alvo para os aliados."],
-["Kaiser","🌑","Lendária","Guerreiro das sombras que invoca dois clones de si mesmo para lutar como entidades livres."],
-["Kira","🌑","Filha de Nocthar","Criada separada da irmã para servir como arma do Abismo. O caminho dela ainda está sendo escrito."],
-["Reina","👻","Filha de Nocthar","Maga furtiva e translúcida que invoca Fantasmas Sombrios e espera o momento certo para revelar-se."],
-["Trem de Guerra","🚂","Lendária","Máquina de guerra steampunk de carregamento longo e descarga devastadora em área."],
-["Golem Celeste","🪽","Lendária","Tanque voador guardião da Cidade Celeste, feito para segurar a linha de frente pelo céu."]];
-var PODERES_ATUAIS=[
-["Raio Divino","⚡","Poder","Energia celestial concentrada para punir um ponto do campo."],
-["Tornado Sakura","🌪","Poder","Vento de pétalas que gira pelo campo e bagunça a formação inimiga."],
-["Prisão de Gelo","❄","Poder","Gelo que prende o avanço e congela até torre viva por instantes preciosos."],
-["Meteoro Vulcânico","☄","Poder","Também chamado de Bola de Fogo: impacto pesado em área."],
-["Chuva de Flechas Sakura","🏹","Poder","Flechas e pétalas caindo sobre uma região do campo."],
-["Bênção Sakura","💗","Poder","Também chamada de Cura: luz de sakura para sustentar aliados."],
-["Névoa Venenosa","☠","Poder","Névoa que envenena quem permanece dentro dela."],
-["Fúria Carmesim","🔥","Poder","Fúria que acelera o ritmo de quem está lutando."],
-["Terremoto Sakura","🌍","Poder","A terra treme sob tropas e construções."],
-["Vazio Repelente","🌀","Poder","Força do vazio que empurra o perigo para longe."]];
+var CATALOGO_CARTAS=[["ayumi","Ayumi","Comum","Assassina",3],["kenji","Kenji","Comum","Guerreiro",3],["kaito","Kaito","Comum","Atirador Tech",2],["riku","Riku","Comum","Assassino",2],["goro","Goro","Comum","Tanque",4],["sakura","Sakura","Rara","Maga",4],["hina","Hina","Rara","Suporte",3],["haru","Haru","Rara","Arqueiro",4],["daiki","Drone X","Rara","Voador",3],["renji","Torre Neon","Rara","Construção",4],["reo","Drone Glacial","Rara","Voador",4],["toma","Golem Magmático","Rara","Tanque Magmático",7],["yuki","Yuki","Rara","Arqueira Invocadora",3],["akira","Akira","Rara","Assassino",3],["luna","Luna","Rara","Maga",4],["fumio","Minions","Rara","Enxame",3],["daisuke","Fábrica de Ajudantes","Rara","Construção",2],["kira","Gigante Sombrio","Épica","Tanque Sombrio",5],["mestre-esqueleto","Mestre Esqueleto","Épica","Necromante",5],["kira-telecinese","Kira","Épica","Assassina",4],["portal-ossos","Portal de Ossos","Épica","Construção",5],["sakura-sombria","Sakura Sombria","Épica","Maga",5],["golem-glacial","Golem Glacial","Épica","Tanque Glacial",5],["dragao-osseo","Dragão Ósseo","Épica","Voador",5],["reika","Reika","Épica","Maga",4],["reina","Reina","Épica","Maga",4],["mayumi","Mayumi","Épica","Assassina",4],["nami","Nami","Épica","Arqueira",4],["kael","Kael","Lendária","Mago Corpo a Corpo",4],["elina","Elina","Lendária","Maga",5],["takeshi","Trem de Guerra","Lendária","Veículo de Guerra",8],["golem-celeste","Golem Celeste","Lendária","Tanque Voador",7],["kai","Kai","Lendária","Assassino",5],["raito","Kaiser","Lendária","Guerreiro das Sombras",5],["gabriel","Gabriel","Lendária","Suporte · Rei da Cidade Celeste",5],["ryuu","Exército Sombrio","Mítica","Invocação Sombria",3],["rin","Rin","Mítica","Maga",4],["marin","Dragão Sakura","Mítica","Voador",4],["momo","Canhão Sakura","Mítica","Construção",5],["furia","Fúria Carmesim","Poder","Poder",2],["raio","Raio Divino","Poder","Poder",3],["tornado-sakura","Tornado Sakura","Poder","Poder",3],["flechas","Chuva de Flechas Sakura","Poder","Poder",3],["cura","Bênção Sakura","Poder","Poder",3],["terremoto","Terremoto Sakura","Poder","Poder",3],["gelo","Prisão de Gelo","Poder","Poder",4],["bola-de-fogo","Meteoro Vulcânico","Poder","Poder",4],["veneno","Névoa Venenosa","Poder","Poder",4],["vazio","Vazio Repelente","Poder","Poder",5],["sylvaris","Sylvaris","GOD","Divindade",6],["ignivar","Ignivar","GOD","Divindade",7],["nerith","Nerith","GOD","Divindade",7],["ventara","Ventara","GOD","Divindade",6],["aurelion","Aurelion","GOD","Divindade",7],["nocthar","Nocthar","GOD","Demônio",8]];
 var DEUSES=[["Sylvaris","sylvaris-god","A deusa árvore"],["Ignivar","ignivar-god","O dragão ancestral"],
 ["Nerith","nerith-god","A baleia dos abismos"],["Ventara","ventara-god","A fênix dos ventos"],
 ["Aurelion","aurelion-god","O kirin solar"],["Nocthar","nocthar-god","O demônio"]];
@@ -484,7 +461,8 @@ var GALERIA=[
 ["kenji-frente.webp","Kenji — arte oficial","Referência frontal do Guerreiro."],
 ["sakura-frente.webp","Sakura — arte oficial","Referência frontal da protagonista."]];
 
-var ASSETS={};(function(){var M={"assets/cartas/akira.webp": 27, "assets/cartas/aurelion-god.webp": 28, "assets/cartas/ayumi.webp": 29, "assets/cartas/daiki.webp": 30, "assets/cartas/daisuke.webp": 31, "assets/cartas/elina.webp": 32, "assets/cartas/fumio.webp": 34, "assets/cartas/gabriel.webp": 35, "assets/cartas/goro.webp": 36, "assets/cartas/haru.webp": 37, "assets/cartas/hina.webp": 38, "assets/cartas/ignivar-god.webp": 39, "assets/cartas/kael.webp": 40, "assets/cartas/kai.webp": 41, "assets/cartas/kaito.webp": 42, "assets/cartas/kenji.webp": 43, "assets/cartas/kira.webp": 44, "assets/cartas/luna.webp": 45, "assets/cartas/mayumi.webp": 47, "assets/cartas/mei.webp": 48, "assets/cartas/misa.webp": 49, "assets/cartas/nami.webp": 51, "assets/cartas/nerith-god.webp": 52, "assets/cartas/nocthar-god.webp": 53, "assets/cartas/reika.webp": 57, "assets/cartas/reina.webp": 58, "assets/cartas/renji.webp": 59, "assets/cartas/reo.webp": 60, "assets/cartas/riku.webp": 61, "assets/cartas/rin.webp": 62, "assets/cartas/sakura.webp": 64, "assets/cartas/sylvaris-god.webp": 65, "assets/cartas/takeshi.webp": 66, "assets/cartas/toma.webp": 68, "assets/cartas/ventara-god.webp": 69, "assets/cartas/yuki.webp": 71, "assets/cartas/yuri.webp": 72, "assets/arenas/01-cerejeiras.webp": 0, "assets/arenas/02-floresta.webp": 1, "assets/arenas/03-vulcanico.webp": 2, "assets/arenas/04-cyberpunk.webp": 3, "assets/arenas/05-celestial.webp": 4, "assets/arenas/06-gelo.webp": 5, "assets/arenas/07-deserto.webp": 6, "assets/arenas/08-pirata.webp": 7, "assets/arenas/09-abismo.webp": 8, "assets/arenas/10-dragao.webp": 9, "assets/arenas/11-cogumelo.webp": 10, "assets/arenas/12-steampunk.webp": 11, "assets/arenas/13-areia-vermelha.webp": 12, "assets/arenas/14-bambu.webp": 13, "assets/arenas/15-vulcao-verde.webp": 14, "assets/arenas/16-relogio.webp": 15, "assets/arenas/17-coral.webp": 16, "assets/arenas/18-vento.webp": 17, "assets/arenas/19-lua.webp": 18, "assets/arenas/20-cristal-negro.webp": 19, "assets/arenas/tutorial.webp": 20, "assets/catalogo-cartas.webp": 74, "assets/catalogo-god.webp": 76, "assets/catalogo-arenas.webp": 73, "assets/catalogo-equip.webp": 75, "assets/baus.webp": 26, "assets/moedas.webp": 80, "assets/pets.webp": 84, "assets/avatares.webp": 21, "assets/molduras.webp": 81, "assets/passe.webp": 83, "assets/banners.webp": 24, "assets/pacotes.webp": 82, "assets/lobby.webp": 78, "assets/batalha.webp": 25, "assets/ayumi-arte-chibi.webp": 22, "assets/ayumi-modelo-3d.webp": 23, "assets/kenji-frente.webp": 77, "assets/sakura-frente.webp": 90};Object.keys(M).forEach(function(k){ASSETS[k]=window.__AXA[M[k]]});window.__AXA.forEach(function(u,n){ASSETS["__AX"+n+"__"]=u})})();function fixAssets(root){(root||document).querySelectorAll("[data-asset]").forEach(function(e){var u=ASSETS[e.getAttribute("data-asset")];if(u&&e.getAttribute("src")!==u)e.setAttribute("src",u)});(root||document).querySelectorAll("[data-poster]").forEach(function(e){var u=ASSETS[e.getAttribute("data-poster")];if(u)e.setAttribute("poster",u)})}
+var ASSETS={};(function(){var M={"assets/cartas/akira.webp": 27, "assets/cartas/aurelion-god.webp": 28, "assets/cartas/ayumi.webp": 29, "assets/cartas/daiki.webp": 30, "assets/cartas/daisuke.webp": 31, "assets/cartas/elina.webp": 32, "assets/cartas/fumio.webp": 34, "assets/cartas/gabriel.webp": 35, "assets/cartas/goro.webp": 36, "assets/cartas/haru.webp": 37, "assets/cartas/hina.webp": 38, "assets/cartas/ignivar-god.webp": 39, "assets/cartas/kael.webp": 40, "assets/cartas/kai.webp": 41, "assets/cartas/kaito.webp": 42, "assets/cartas/kenji.webp": 43, "assets/cartas/kira.webp": 44, "assets/cartas/luna.webp": 45, "assets/cartas/mayumi.webp": 47, "assets/cartas/mei.webp": 48, "assets/cartas/misa.webp": 49, "assets/cartas/nami.webp": 51, "assets/cartas/nerith-god.webp": 52, "assets/cartas/nocthar-god.webp": 53, "assets/cartas/reika.webp": 57, "assets/cartas/reina.webp": 58, "assets/cartas/renji.webp": 59, "assets/cartas/reo.webp": 60, "assets/cartas/riku.webp": 61, "assets/cartas/rin.webp": 62, "assets/cartas/sakura.webp": 64, "assets/cartas/sylvaris-god.webp": 65, "assets/cartas/takeshi.webp": 66, "assets/cartas/toma.webp": 68, "assets/cartas/ventara-god.webp": 69, "assets/cartas/yuki.webp": 71, "assets/cartas/yuri.webp": 72, "assets/arenas/01-cerejeiras.webp": 0, "assets/arenas/02-floresta.webp": 1, "assets/arenas/03-vulcanico.webp": 2, "assets/arenas/04-cyberpunk.webp": 3, "assets/arenas/05-celestial.webp": 4, "assets/arenas/06-gelo.webp": 5, "assets/arenas/07-deserto.webp": 6, "assets/arenas/08-pirata.webp": 7, "assets/arenas/09-abismo.webp": 8, "assets/arenas/10-dragao.webp": 9, "assets/arenas/11-cogumelo.webp": 10, "assets/arenas/12-steampunk.webp": 11, "assets/arenas/13-areia-vermelha.webp": 12, "assets/arenas/14-bambu.webp": 13, "assets/arenas/15-vulcao-verde.webp": 14, "assets/arenas/16-relogio.webp": 15, "assets/arenas/17-coral.webp": 16, "assets/arenas/18-vento.webp": 17, "assets/arenas/19-lua.webp": 18, "assets/arenas/20-cristal-negro.webp": 19, "assets/arenas/tutorial.webp": 20, "assets/catalogo-cartas.webp": 74, "assets/catalogo-god.webp": 76, "assets/catalogo-arenas.webp": 73, "assets/catalogo-equip.webp": 75, "assets/baus.webp": 26, "assets/moedas.webp": 80, "assets/pets.webp": 84, "assets/avatares.webp": 21, "assets/molduras.webp": 81, "assets/passe.webp": 83, "assets/banners.webp": 24, "assets/pacotes.webp": 82, "assets/lobby.webp": 78, "assets/batalha.webp": 25, "assets/ayumi-arte-chibi.webp": 22, "assets/ayumi-modelo-3d.webp": 23, "assets/kenji-frente.webp": 77, "assets/sakura-frente.webp": 90};Object.keys(M).forEach(function(k){ASSETS[k]=window.__AXA[M[k]]});window.__AXA.forEach(function(u,n){ASSETS["__AX"+n+"__"]=u})})();ASSETS["assets/catalogo-cartas.webp"]=window.__AX_CARTAS.sakura;ASSETS["assets/catalogo-god.webp"]=window.__AX_CARTAS.nocthar;ASSETS["assets/catalogo-arenas.webp"]=window.__AX_ARENAS["1"];
+function fixAssets(root){(root||document).querySelectorAll("[data-new-card]").forEach(function(e){e.setAttribute("src",window.__AX_CARTAS[e.getAttribute("data-new-card")])});(root||document).querySelectorAll("[data-new-arena]").forEach(function(e){e.setAttribute("src",window.__AX_ARENAS[e.getAttribute("data-new-arena")])});(root||document).querySelectorAll("[data-asset]").forEach(function(e){var u=ASSETS[e.getAttribute("data-asset")];if(u&&e.getAttribute("src")!==u)e.setAttribute("src",u)});(root||document).querySelectorAll("[data-poster]").forEach(function(e){var u=ASSETS[e.getAttribute("data-poster")];if(u)e.setAttribute("poster",u)})}
 /* ================= helpers ================= */
 function el(html){var d=document.createElement("div");d.innerHTML=html;return d.firstElementChild}
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
@@ -528,7 +506,7 @@ document.addEventListener("click",function(e){
 });
 function cardModal(name,file,type,note){
   openOverlay('<div class="modal card-modal"><button class="x" aria-label="Fechar">✕</button>'+
-  '<img src="'+ASSETS['assets/cartas/'+file+'.webp']+'" alt="Carta '+esc(name)+'">'+
+  '<img src="'+(window.__AX_CARTAS[file]||ASSETS['assets/cartas/'+file+'.webp'])+'" alt="Carta '+esc(name)+'">'+
   '<div><h3>'+esc(name)+'</h3><p>'+esc(note||"Carta oficial do AnimeX Royal. A história completa do personagem está no detalhe da carta dentro do jogo.")+'</p>'+
   '<dl><div><dt>Tipo</dt><dd>'+type+'</dd></div>'+
   '<div><dt>Raridade</dt><dd>Identificada pela cor da moldura da carta</dd></div>'+
@@ -592,17 +570,17 @@ PAGES.inicio=function(){return `
 <section style="padding-top:0"><div class="wrap">
   ${secHead("Personagens","Sakura, Ayumi e Akira <em>em destaque</em>","A protagonista acima de todos e os amigos que atravessam as ilhas com ela.")}
   <div class="duo">
-    <article class="card hero-card"><img loading="lazy" data-asset="__AX29__" alt="Carta oficial da Ayumi">
+    <article class="card hero-card"><img loading="lazy" data-new-card="ayumi" alt="Carta oficial da Ayumi com moldura nova">
       <div class="body"><h3>Ayumi</h3><p>Assassina de cabelos pretos e olhos vermelhos, melhor amiga da Sakura. Sua habilidade de destaque é o Golpe Sombrio.</p>
       <button class="link" onclick="go('cartas')">Ver o catálogo de 55 cartas →</button></div></article>
-    <article class="card hero-card"><img loading="lazy" data-asset="__AX64__" alt="Carta oficial da Sakura">
+    <article class="card hero-card"><img loading="lazy" data-new-card="sakura" alt="Carta oficial da Sakura com moldura nova">
       <div class="body"><h3>Sakura</h3><p>Protagonista acima de todos: maga nascida de uma pétala viva de Sylvaris, no centro da guerra contra Nocthar.</p>
       <button class="link" onclick="go('cartas')">Ver o catálogo de 55 cartas →</button></div></article>
   </div>
   <div class="arena-strip" style="margin-top:20px">
-    <figure><img loading="lazy" data-asset="__AX0__" alt="Arena 1 — Reino das Cerejeiras"><figcaption>Arena 1 · Cerejeiras</figcaption></figure>
-    <figure><img loading="lazy" data-asset="__AX3__" alt="Arena 4 — Cidade Cyberpunk"><figcaption>Arena 4 · Cyberpunk</figcaption></figure>
-    <figure><img loading="lazy" data-asset="__AX9__" alt="Arena 10 — Reino Sombrio"><figcaption>Arena 10 · Reino Sombrio</figcaption></figure>
+    <figure><img loading="lazy" data-new-arena="1" alt="Arena 1 — Reino das Cerejeiras"><figcaption>Arena 1 · Cerejeiras</figcaption></figure>
+    <figure><img loading="lazy" data-new-arena="4" alt="Arena 4 — Cidade Cyberpunk"><figcaption>Arena 4 · Cyberpunk</figcaption></figure>
+    <figure><img loading="lazy" data-new-arena="10" alt="Arena 10 — Reino Sombrio"><figcaption>Arena 10 · Reino Sombrio</figcaption></figure>
   </div>
   <div style="text-align:center;margin-top:26px"><button class="btn btn-ghost" onclick="go('arenas')">Ver as 21 arenas</button></div>
 </div></section>
@@ -815,15 +793,15 @@ PAGES.visual=function(){return `
 
 PAGES.cartas=function(){return `
 <section><div class="wrap">
-  ${secHead("Personagens e cartas","Catálogo atual: <em>55 cartas</em>","39 de personagem, tropa ou construção + 10 poderes + 6 GOD bloqueadas fora da Alpha. Abaixo estão os destaques seguros do reino e os poderes atuais; artes novas entram conforme o catálogo visual é atualizado, sem fingir arte oficial onde ela ainda não está no site.")}
-  <input class="search" id="card-search" type="search" placeholder="Buscar destaque, poder ou deus…" aria-label="Buscar carta">
+  ${secHead("Personagens e cartas","Catálogo atual: <em>55 cartas</em>","39 de personagem, tropa ou construção + 10 poderes + 6 GOD bloqueadas fora da Alpha — todas com as artes e molduras novas do jogo. Toque numa carta para ampliar.")}
+  <input class="search" id="card-search" type="search" placeholder="Buscar carta pelo nome…" aria-label="Buscar carta">
   <div class="filters" id="card-filters">
-    <button data-f="todos" class="on">Destaques e poderes</button>
-    <button data-f="destaque">Destaques</button>
+    <button data-f="todos" class="on">Todas (55)</button>
+    <button data-f="personagem">Personagens e construções (39)</button>
     <button data-f="poder">Poderes atuais (10)</button>
     <button data-f="god">GOD bloqueadas (6)</button>
   </div>
-  <div class="text-cards" id="all-cards"></div>
+  <div class="cards-grid" id="all-cards"></div>
   <p class="empty" id="cards-empty">Nenhuma carta com esse nome no reino.</p>
 </div></section>
 <section style="padding-top:0"><div class="wrap">
@@ -833,9 +811,9 @@ PAGES.cartas=function(){return `
       return '<div class="rarity"><div class="gem" style="background:'+r[2]+'"></div><h3>'+r[0]+'</h3><b>Nv. '+r[1]+'</b><span>Nível máximo</span></div>'}).join("")}
   </div>
   <div class="grid g3" style="margin-top:34px">
-    <article class="card hero-card"><img loading="lazy" data-asset="__AX64__" alt="Carta oficial da Sakura"><div class="body"><h3>Sakura, acima de todos</h3><p>A protagonista nascida de uma pétala viva de Sylvaris. A jornada pelas ilhas gira ao redor dela.</p><button class="link" onclick="go('historia')">Conhecer a história →</button></div></article>
-    <article class="card hero-card"><img loading="lazy" data-asset="__AX29__" alt="Carta oficial da Ayumi"><div class="body"><h3>Ayumi, a amiga que não recua</h3><p>Assassina do Golpe Sombrio e guia de quem chega ao reino. Ao lado da Sakura, ela atravessa o arquipélago.</p><button class="link" onclick="go('modos')">Ver modos →</button></div></article>
-    <article class="card"><div class="body"><div class="icon">☠</div><h3>Rin, a herdeira aprisionada</h3><p>Mítica de veneno e Mana Sakura, presa por Nocthar na última ilha. Libertá-la é uma das grandes metas da história — sem spoiler do desfecho aqui.</p><button class="link" onclick="go('arenas')">Ver a Arena 20 →</button></div></article>
+    <article class="card hero-card"><img loading="lazy" data-new-card="sakura" alt="Carta oficial da Sakura com moldura nova"><div class="body"><h3>Sakura, acima de todos</h3><p>A protagonista nascida de uma pétala viva de Sylvaris. A jornada pelas ilhas gira ao redor dela.</p><button class="link" onclick="go('historia')">Conhecer a história →</button></div></article>
+    <article class="card hero-card"><img loading="lazy" data-new-card="ayumi" alt="Carta oficial da Ayumi com moldura nova"><div class="body"><h3>Ayumi, a amiga que não recua</h3><p>Assassina do Golpe Sombrio e guia de quem chega ao reino. Ao lado da Sakura, ela atravessa o arquipélago.</p><button class="link" onclick="go('modos')">Ver modos →</button></div></article>
+    <article class="card hero-card"><img loading="lazy" data-new-card="rin" alt="Carta oficial da Rin com moldura nova"><div class="body"><h3>Rin, a herdeira aprisionada</h3><p>Mítica de veneno e Mana Sakura, presa por Nocthar na última ilha. Libertá-la é uma das grandes metas da história — sem spoiler do desfecho aqui.</p><button class="link" onclick="go('arenas')">Ver a Arena 20 →</button></div></article>
   </div>
 </div></section>
 <section style="padding-top:0"><div class="wrap">
@@ -1155,9 +1133,9 @@ PAGES.registro=function(){return `
 <section><div class="wrap">
   ${secHead("Alpha Fechada","Registro de <em>interesse</em>","A lista de quem quer participar dos testes da Alpha Fechada do AnimeX Royal.")}
   <div class="duo" style="max-width:920px;margin:0 auto 26px">
-    <article class="card hero-card"><img loading="lazy" data-asset="__AX29__" alt="Carta oficial da Ayumi">
+    <article class="card hero-card"><img loading="lazy" data-new-card="ayumi" alt="Carta oficial da Ayumi com moldura nova">
       <div class="body"><h3>Ayumi</h3><p>A amiga que não recua, ao lado da Sakura.</p></div></article>
-    <article class="card hero-card"><img loading="lazy" data-asset="__AX64__" alt="Carta oficial da Sakura">
+    <article class="card hero-card"><img loading="lazy" data-new-card="sakura" alt="Carta oficial da Sakura com moldura nova">
       <div class="body"><h3>Sakura</h3><p>A protagonista acima de todos, pétala viva de Sylvaris.</p></div></article>
   </div>
   <div class="cta-band">
@@ -1203,7 +1181,7 @@ PAGES.registro=function(){return `
 
 /* ================= montagem ================= */
 function gameCard(name,file,type,note){
-  var b=el('<button class="game-card"><img loading="lazy" src="'+ASSETS['assets/cartas/'+file+'.webp']+'" alt="Carta '+esc(name)+'"><b>'+esc(name)+'</b><span>'+type+'</span></button>');
+  var b=el('<button class="game-card"><img loading="lazy" src="'+(window.__AX_CARTAS[file]||ASSETS['assets/cartas/'+file+'.webp'])+'" alt="Carta '+esc(name)+'"><b>'+esc(name)+'</b><span>'+type+'</span></button>');
   b.onclick=function(){cardModal(name,file,type,note)};
   return b;
 }
@@ -1219,16 +1197,13 @@ function mount(page){
   }
   if(page==="cartas"){
     var grid=document.getElementById("all-cards"),empty=document.getElementById("cards-empty");
-    var all=DESTAQUES_CARTAS.map(function(c){return{name:c[0],icon:c[1],type:c[2],note:c[3],filter:"destaque"}})
-      .concat(PODERES_ATUAIS.map(function(c){return{name:c[0],icon:c[1],type:c[2],note:c[3],filter:"poder"}}))
-      .concat(DEUSES.map(function(d){return{name:d[0],icon:"👑",type:"GOD bloqueada",note:d[2]+". Carta GOD fora da Alpha; dinâmica ainda não liberada.",filter:"god"}}));
+    var all=CATALOGO_CARTAS.map(function(c){return{id:c[0],name:c[1],rarity:c[2],type:c[3],cost:c[4],filter:c[2]==="Poder"?"poder":(c[2]==="GOD"?"god":"personagem"),note:c[3]+" · "+c[2]+" · custo "+c[4]+" de Mana Sakura."+(c[2]==="GOD"?" Carta GOD fora da Alpha; dinâmica ainda não liberada.":"")}});
     var filter="todos",query="";
     function render(){grid.innerHTML="";var shown=0;
       all.forEach(function(c){
-        if(filter==="todos"&&c.filter==="god")return;
         if(filter!=="todos"&&c.filter!==filter)return;
         if(query&&c.name.toLowerCase().indexOf(query)<0)return;
-        grid.appendChild(el('<article class="text-card"><div class="icon">'+c.icon+'</div><small>'+esc(c.type)+'</small><h3>'+esc(c.name)+'</h3><p>'+esc(c.note)+'</p></article>'));shown++});
+        grid.appendChild(gameCard(c.name,c.id,c.rarity+" · "+c.type,c.note));shown++});
       empty.style.display=shown?"none":"block"}
     document.querySelectorAll("#card-filters button").forEach(function(b){
       b.onclick=function(){document.querySelectorAll("#card-filters button").forEach(function(x){x.classList.remove("on")});
@@ -1236,7 +1211,7 @@ function mount(page){
     document.getElementById("card-search").addEventListener("input",function(e){query=e.target.value.trim().toLowerCase();render()});
     render();
     var gg=document.getElementById("god-cards");
-    DEUSES.forEach(function(d){gg.appendChild(gameCard(d[0],d[1],"GOD bloqueada",d[2]+". Carta GOD fora da Alpha; dinâmica ainda não liberada."))});
+    DEUSES.forEach(function(d){gg.appendChild(gameCard(d[0],d[1].replace("-god",""),"GOD bloqueada",d[2]+". Carta GOD fora da Alpha; dinâmica ainda não liberada."))});
   }
   if(page==="arenas"){
     var ag=document.getElementById("arenas-grid");
@@ -1244,7 +1219,7 @@ function mount(page){
       var final=a[0]==="Arena 20";
       if(a[2]){
         ag.appendChild(el('<article class="card arena'+(final?' arena-final':'')+'"><div class="thumb"><span class="tag">'+a[0]+(final?' · Final':'')+'</span>'+
-        '<img loading="lazy" src="'+ASSETS['assets/arenas/'+a[2]+'.webp']+'" alt="'+esc(a[0])+' — '+esc(a[1])+'"></div>'+
+        '<img loading="lazy" src="'+window.__AX_ARENAS[a[2]==="tutorial"?"tutorial":String(parseInt(a[2],10))]+'" alt="'+esc(a[0])+' — '+esc(a[1])+'"></div>'+
         '<div class="body"><h3>'+a[1]+'</h3><p>'+a[4]+'</p><span class="trophy">🏆 '+a[3]+'</span></div></article>'));
       }else{
         ag.appendChild(el('<article class="card arena'+(final?' arena-final':'')+'"><div class="arena-num">'+a[0].replace("Arena ","")+'</div>'+
@@ -1254,8 +1229,8 @@ function mount(page){
     var aa=document.getElementById("arenas-all");
     ARENAS.forEach(function(a){
       var titulo=a[0]==="Tutorial"?"Tutorial Academia":a[0]+" · "+a[1];
-      var f=el('<figure><img loading="lazy" src="'+ASSETS['assets/arenas/'+a[2]+'.webp']+'" alt="Arena '+esc(titulo)+'"><figcaption><b>'+titulo+'</b>Arte oficial de batalha · 🏆 '+a[3]+'</figcaption></figure>');
-      f.onclick=function(){lightbox(ASSETS["assets/arenas/"+a[2]+".webp"],titulo)}; aa.appendChild(f)});
+      var f=el('<figure><img loading="lazy" src="'+window.__AX_ARENAS[a[2]==="tutorial"?"tutorial":String(parseInt(a[2],10))]+'" alt="Arena '+esc(titulo)+'"><figcaption><b>'+titulo+'</b>Arte oficial de batalha · 🏆 '+a[3]+'</figcaption></figure>');
+      f.onclick=function(){lightbox(window.__AX_ARENAS[a[2]==="tutorial"?"tutorial":String(parseInt(a[2],10))],titulo)}; aa.appendChild(f)});
   }
 }
 
