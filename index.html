@@ -546,18 +546,18 @@ PAGES.inicio=function(){return `
 <section><div class="wrap">
   ${secHead("Explore o reino","Cada assunto, <em>sua aba</em>","Toque num atalho para abrir direto a aba — sem rolar a página inteira.")}
   <div class="shortcuts">
-    ${[["cartas","__AX74__","Cartas","55 no catálogo"],
-       ["arenas","__AX0__","Arenas","21 na trilha"],
-       ["historia","__AX25__","História","20 ilhas"],
-       ["lobby-mecanicas","__AX78__","Lobby e Mecânicas","Funções do reino"],
+    ${[["cartas","new:card:rin","Cartas","55 no catálogo"],
+       ["arenas","new:arena:10","Arenas","21 na trilha"],
+       ["historia","new:arena:20","História","20 ilhas"],
+       ["lobby-mecanicas","new:arena:1","Lobby e Mecânicas","Funções do reino"],
        ["equipamentos","__AX75__","Equipamentos","6 espaços"],
        ["baus","__AX26__","Baús","Recompensas"],
        ["passe","__AX83__","Passe Sakura","3 trilhas"],
        ["pets","__AX84__","Pets","Ao lado do Rei"],
        ["loja","__AX82__","Loja","6 espaços · 24h"],
-       ["como-jogar","__AX25__","Como Jogar","Torres e Mana"],
-       ["modos","__AX20__","Modos","Batalha e História"]].map(function(a){
-      return '<button class="shortcut" onclick="go(\''+a[0]+'\')"><img loading="lazy" data-asset="'+a[1]+'" alt=""><span>'+a[2]+'<small>'+a[3]+'</small></span></button>'}).join("")}
+       ["como-jogar","new:arena:6","Como Jogar","Torres e Mana"],
+       ["modos","new:arena:tutorial","Modos","Batalha e História"]].map(function(a){
+      return '<button class="shortcut" onclick="go(\''+a[0]+'\')"><img loading="lazy" '+(a[1].indexOf("new:card:")===0?'data-new-card="'+a[1].slice(9)+'"':a[1].indexOf("new:arena:")===0?'data-new-arena="'+a[1].slice(10)+'"':'data-asset="'+a[1]+'"')+' alt=""><span>'+a[2]+'<small>'+a[3]+'</small></span></button>'}).join("")}
   </div>
 </div></section>
 
