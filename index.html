@@ -446,7 +446,7 @@ var NOTICIAS=[
 
 var GALERIA=[
 ["catalogo-god.webp","Cartas GOD","Os seis deuses da história — bloqueados fora da Alpha."],
-["catalogo-arenas.webp","Arenas da trilha","Tutorial e Arenas 1 a 10 em arte — a jornada completa vai até a Arena 20."],
+["catalogo-arenas.webp","Arenas da trilha","Tutorial e Arenas 1 a 20 nas artes novas de batalha, sem as torres antigas pintadas."],
 ["catalogo-equip.webp","Equipamentos","Equipamentos em 6 espaços por personagem."],
 ["baus.webp","Baús do reino","Baús e mochila de baús pendentes sem teto."],
 ["moedas.webp","Ryōs de Ouro e Cristal","As duas moedas oficiais do AnimeX Royal."],
@@ -609,7 +609,7 @@ PAGES.sobre=function(){return `
 <section><div class="wrap">
   ${secHead("Sobre o jogo","O que é o <em>AnimeX Royal</em>","Batalha de cartas em tempo real, em HTML5, direto no navegador — com identidade própria: roxo, rosa sakura e dourado.")}
   <div class="two-col">
-    <img class="frame" data-asset="__AX0__" alt="Reino das Cerejeiras, arena principal">
+    <img class="frame" data-new-arena="1" alt="Arena 1 atual, Reino das Cerejeiras, sem torres pintadas">
     <div><h2>Proteja o <em>Coração Sakura</em></h2>
     <p>No Arquipélago das Sakuras, ilhas flutuantes guardam o Coração Sakura — a fonte da Mana que move o reino.
     <b>Nocthar</b>, o sexto deus banido para o Abismo, quer tomar o Coração — e nem todos começam do mesmo lado: alguns ouvem os sussurros dele.</p>
@@ -646,7 +646,7 @@ PAGES.sobre=function(){return `
       <li>Projeto em Alpha Fechada e desenvolvimento contínuo</li>
       <li>Personagens em pé no campo, com movimentação livre</li>
     </ul></div>
-    <img class="frame" data-asset="__AX78__" alt="Lobby oficial do AnimeX Royal">
+    <img class="frame" data-new-arena="1" alt="Arena atual que fica no centro do lobby">
   </div>
 </div></section>
 <section style="padding-top:0"><div class="wrap">
@@ -676,7 +676,7 @@ PAGES["como-jogar"]=function(){return `
 <section><div class="wrap">
   ${secHead("Como jogar","Batalha de cartas <em>em tempo real</em>","Monte seu deck de 8 cartas, invoque com a Mana Sakura e derrube as torres inimigas antes que derrubem as suas.")}
   <div class="two-col">
-    <img class="frame" data-asset="__AX25__" alt="Batalha oficial do AnimeX Royal, com torres e tropas no campo">
+    <img class="frame" data-new-arena="6" alt="Arena de batalha atual, com torres separadas no jogo">
     <div><h2>Princesa primeiro, <em>depois o Rei</em></h2>
     <p>Cada lado defende <b>duas torres Princesa</b> e a <b>torre do Rei</b> no centro. O Rei começa dormente e só vira alvo depois que uma Princesa cai. As tropas se movem livremente pelo campo, respeitando pontes, rio e lane.</p>
     <ul class="checks">
@@ -721,16 +721,16 @@ PAGES.modos=function(){return `
 <section><div class="wrap">
   ${secHead("Modos de jogo","Quatro jeitos de <em>defender o reino</em>","Batalha e tutorial fazem parte da Alpha Fechada. A jornada completa da história está em construção e o Online ainda não tem data pública.")}
   <div class="grid g2">
-    <article class="card"><div class="thumb"><span class="tag">Modo principal</span><img loading="lazy" data-asset="__AX25__" alt="Batalha em tempo real do AnimeX Royal"></div>
+    <article class="card"><div class="thumb"><span class="tag">Modo principal</span><img loading="lazy" data-new-arena="6" alt="Arena de batalha atual do AnimeX Royal"></div>
       <div class="body"><h3>⚔ Batalha</h3><p>Batalha de cartas em tempo real: invoque com Mana Sakura, derrube as torres Princesa e a do Rei, suba na trilha de troféus e ganhe um baú a cada vitória.</p>
       <button class="link" onclick="go('como-jogar')">Como jogar →</button></div></article>
-    <article class="card"><div class="thumb"><span class="tag">Campanha</span><img loading="lazy" data-asset="__AX0__" alt="Reino das Cerejeiras, palco do Modo História"></div>
+    <article class="card"><div class="thumb"><span class="tag">Campanha</span><img loading="lazy" data-new-arena="1" alt="Arena 1 atual, Reino das Cerejeiras"></div>
       <div class="body"><h3>📖 Modo História</h3><p>20 ilhas e 60 fases em construção nas 10 primeiras arenas, ligando as ilhas, os personagens e a guerra contra Nocthar pelo Coração Sakura.</p>
       <button class="link" onclick="go('historia')">Conhecer a história →</button></div></article>
-    <article class="card"><div class="thumb"><span class="tag">Primeiros passos</span><img loading="lazy" data-asset="__AX20__" alt="Tutorial Academia, arena do tutorial"></div>
+    <article class="card"><div class="thumb"><span class="tag">Primeiros passos</span><img loading="lazy" data-new-arena="tutorial" alt="Arena Tutorial atual, Academia"></div>
       <div class="body"><h3>🌸 Tutorial com a Ayumi</h3><p>Na primeira abertura, a Ayumi guia você pela Tutorial Academia: invocar cartas, usar a Mana Sakura e derrubar a primeira torre, passo a passo.</p>
       <button class="link" onclick="go('arenas')">Ver as arenas →</button></div></article>
-    <article class="card"><div class="thumb"><span class="tag">Sem data pública</span><img loading="lazy" data-asset="__AX78__" alt="Lobby oficial do AnimeX Royal"></div>
+    <article class="card"><div class="thumb"><span class="tag">Sem data pública</span><img loading="lazy" data-new-arena="1" alt="Arena atual que fica no centro do lobby"></div>
       <div class="body"><span class="mode-tag">Em preparação</span><h3>🌐 Online</h3><p>Batalhas online contra outros jogadores estão nos planos do reino. Ainda sem data — quando estiver pronto e testado, o aviso sai nas notícias.</p>
       <button class="link" onclick="go('noticias')">Acompanhar as notícias →</button></div></article>
   </div>
@@ -966,7 +966,7 @@ PAGES.historia=function(){return `
 <section><div class="wrap">
   ${secHead("História","O Arquipélago das <em>Sakuras</em>","Uma jornada de 20 ilhas em construção: deuses antigos, uma pétala viva, amigos que não recuam e um sexto deus esperando a mana apagar. Sem spoiler do desfecho.")}
   <div class="two-col">
-    <img class="frame" data-asset="__AX25__" alt="Batalha oficial do AnimeX Royal">
+    <img class="frame" data-new-arena="6" alt="Arena de batalha atual do AnimeX Royal">
     <div><h2>Quando os deuses <em>sumiram</em></h2>
     <p>Antes das ilhas, <b>Sylvaris</b>, a deusa árvore, plantou a primeira semente no céu. Dela nasceram as raízes que seguram o arquipélago e o <b>Coração Sakura</b>, fonte da Mana Sakura. Ignivar, Nerith, Ventara e Aurelion protegeram o mundo ao lado dela.</p>
     <p>Mas havia um sexto deus: <b>Nocthar</b>, guardião da noite e dos sonhos. Ignorado pelos mortais e consumido pela inveja, ele tentou roubar o Coração e foi banido para o Abismo. Os deuses gastaram quase todo o poder no selo e sumiram da vida dos mortais: Sylvaris adormeceu como árvore gigante e os outros sustentam o mundo de longe.</p>
