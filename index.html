@@ -6,13 +6,13 @@
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="__AX94__">
 <title>AnimeX Royal — Site Oficial</title>
-<meta name="description" content="Site oficial do AnimeX Royal: como jogar, modos, 40 cartas, 21 arenas, sistemas do reino e o registro de interesse aberto em 19/12/2026, Alpha Fechada com data a anunciar.">
+<meta name="description" content="Site oficial do AnimeX Royal: batalha de cartas em tempo real, 55 cartas no catálogo atual, Tutorial + 20 arenas, história da Sakura, lobby, mecânicas e registro de interesse da Alpha Fechada aberto desde 19/12/2026.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://animexroyal.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AnimeX Royal">
 <meta property="og:title" content="AnimeX Royal — Site Oficial">
-<meta property="og:description" content="Site oficial do AnimeX Royal: jogo de batalha de cartas em tempo real, 40 cartas, 21 arenas e registro de interesse da Alpha Fechada aberto.">
+<meta property="og:description" content="Site oficial do AnimeX Royal: batalha de cartas em tempo real, 55 cartas, 21 arenas, história, lobby e mecânicas. Alpha Fechada em desenvolvimento.">
 <meta property="og:url" content="https://animexroyal.github.io/">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary">
@@ -329,6 +329,20 @@ footer{border-top:1px solid var(--line);background:#050209;position:relative;z-i
   .brand b{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* atualização 27/12/2026: YouTube sem iframe inicial, cartas textuais e lobby */
+.yt-facade{position:relative;aspect-ratio:16/9;background:radial-gradient(circle at 50% 35%,rgba(244,114,182,.35),transparent 34%),linear-gradient(135deg,#2a0f4a,#12071f 62%,#3b1a66);display:grid;place-items:center;overflow:hidden}
+.yt-facade.portrait{aspect-ratio:9/13;max-height:560px;width:100%}
+.yt-play{width:76px;height:76px;border-radius:50%;border:2px solid var(--gold);background:rgba(10,4,20,.78);color:#fff;font-size:30px;display:grid;place-items:center;box-shadow:0 14px 36px rgba(0,0,0,.5)}
+.yt-facade span{position:absolute;left:14px;right:14px;bottom:12px;text-align:center;color:#ffe9f5;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+.yt-facade iframe{width:100%;height:100%;border:0;display:block;background:#000}
+.text-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.text-card{text-align:left;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:20px;color:var(--text);min-height:210px}
+.text-card .icon{margin-bottom:14px}.text-card h3{font-size:20px;margin-bottom:6px}.text-card small{color:var(--pink);font-weight:800;letter-spacing:.14em;text-transform:uppercase}.text-card p{color:var(--muted);margin:10px 0 0;font-size:14.5px}
+.lobby-map{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:16px;align-items:stretch;margin:34px 0}
+.lobby-center{border:1px solid var(--gold);border-radius:22px;padding:28px 20px;text-align:center;background:radial-gradient(circle at 50% 30%,rgba(244,114,182,.28),transparent 42%),linear-gradient(180deg,#241040,#12071f)}
+.lobby-center b{font-family:Cinzel,serif;font-size:clamp(24px,4vw,38px);color:var(--gold);display:block}.lobby-center p{color:var(--muted)}
+@media(max-width:760px){.lobby-map{grid-template-columns:1fr}.yt-facade.portrait{aspect-ratio:9/12}}
 </style>
 </head>
 <body>
@@ -344,7 +358,7 @@ footer{border-top:1px solid var(--line);background:#050209;position:relative;z-i
   </div>
   <nav class="tabs" id="tabs" aria-label="Abas do site"></nav>
 </header>
-<div class="alpha-strip">Alpha Fechada V.0.1.0 — o acesso ao <b>AnimeX Royal</b> está temporariamente restrito aos participantes autorizados dos testes · <b>Versão Beta em breve</b></div>
+<div class="alpha-strip">Alpha Fechada em desenvolvimento — acesso restrito aos participantes autorizados dos testes · <b>Registro de interesse aberto desde 19/12/2026</b></div>
 
 <main id="app"></main>
 
@@ -352,21 +366,22 @@ footer{border-top:1px solid var(--line);background:#050209;position:relative;z-i
   <div class="foot">
     <div>
       <img data-asset="__AX79__" alt="Logo AnimeX Royal">
-      <p>Batalhas de cartas em tempo real no Arquipélago das Sakuras. Jogo em HTML5, direto no navegador, em Alpha Fechada V.0.1.0.</p>
+      <p>Batalhas de cartas em tempo real no Arquipélago das Sakuras. Jogo em HTML5, em Alpha Fechada e desenvolvimento contínuo.</p>
     </div>
     <div><h4>Explorar</h4><div id="foot-nav"></div></div>
     <div>
       <h4>O Reino</h4>
       <button data-go="como-jogar">Como jogar</button>
       <button data-go="modos">Modos de jogo</button>
-      <button data-go="cartas">40 cartas oficiais</button>
+      <button data-go="cartas">55 cartas do catálogo</button>
       <button data-go="arenas">21 arenas e troféus</button>
       <button data-go="registro">ABERTO REGISTROS — 19/12/2026</button>
       <button data-go="noticias">Notícias da Alpha</button>
-      <button data-go="download">Download em breve</button>
+      <button data-go="lobby-mecanicas">Lobby e Mecânicas</button>
+      <button data-go="download">Acesso à Alpha</button>
     </div>
   </div>
-  <div class="copy">© 2026 AnimeX Royal · Alpha Fechada V.0.1.0 · Desenvolvimento KRAZION STUDIOS</div>
+  <div class="copy">© 2026 AnimeX Royal · Alpha Fechada em desenvolvimento · Desenvolvimento KRAZION STUDIOS</div>
   <nav aria-label="Documentação do site" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center"><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a><a href="cookies.html">Cookies e armazenamento</a><a href="acessibilidade.html">Acessibilidade</a></nav>
 </footer>
 
@@ -384,79 +399,92 @@ footer{border-top:1px solid var(--line);background:#050209;position:relative;z-i
 <script>
 /* ================= dados oficiais ================= */
 var TAB_GROUPS=[
-["O jogo",[["inicio","Início"],["sobre","O Jogo"],["como-jogar","Como Jogar"],["modos","Modos"],["gameplay","Gameplay"],["historia","História"],["cartas","Cartas"],["arenas","Arenas"]]],
+["O jogo",[["inicio","Início"],["sobre","O Jogo"],["como-jogar","Como Jogar"],["modos","Modos"],["lobby-mecanicas","Lobby e Mecânicas"],["gameplay","Gameplay"],["historia","História"],["cartas","Cartas"],["arenas","Arenas"]]],
 ["Sistemas",[["equipamentos","Equipamentos"],["baus","Baús"],["passe","Passe Sakura"],["pets","Pets"],["visual","Avatares e Banners"],["loja","Loja"],["progressao","Progressão"]]],
 ["O reino",[["galeria","Galeria"],["bastidores","Bastidores"],["noticias","Notícias"],["comunidade","Comunidade"],["equipe","Equipe"]]],
-["Alpha Fechada",[["registro","Registro"],["download","Download"]]]];
+["Alpha Fechada",[["registro","Registro"],["download","Acesso à Alpha"]]]];
 var TABS=[];TAB_GROUPS.forEach(function(g){g[1].forEach(function(t){TABS.push(t)})});
 
-var PERSONAGENS=["Akira","Ayumi","Daiki","Daisuke","Elina","Fumio","Gabriel","Goro","Haru","Hina","Kael","Kai","Kaito",
-"Kenji","Kira","Luna","Marin","Mayumi","Mei","Misa","Momo","Nami","Raito","Reika","Reina","Renji","Reo","Riku","Rin",
-"Ryuu","Sakura","Takeshi","Toma","Yuki","Yuri"];
-var PODERES=[["Fogo Sombrio","fogo-sombrio"],["Raio Divino","raio-divino"],["Teleporte","teleporte"],
-["Vento Absoluto","vento-absoluto"],["Poder Celestial","poder-celestial"]];
-var NOTAS={Ayumi:"Assassina de cabelos pretos e olhos vermelhos. Sua habilidade de destaque é o Golpe Sombrio.",
-Kenji:"O Guerreiro de hoodie preto, um dos primeiros heróis do reino.",
-Sakura:"A Maga de cabelos rosas, guardiã da energia das cerejeiras.",
-Gabriel:"O mestre lendário — homenagem ao criador do AnimeX Royal."};
+var DESTAQUES_CARTAS=[
+["Sakura","🌸","Protagonista","Acima de todos: a maga nascida de uma pétala viva de Sylvaris, centro da jornada pelas ilhas."],
+["Ayumi","🗡","Protagonista","Assassina de cabelos pretos e olhos vermelhos, melhor amiga da Sakura e guia de quem chega ao reino."],
+["Akira","⚔","Protagonista","Espadachim teimoso, mestre da lâmina e do silêncio. Não confundir com Kira."],
+["Rin","☠","Mítica","Herdeira da Mana Sakura aprisionada por Nocthar. Veneno em área e Mana Sakura para quem luta ao lado dela."],
+["Dragão Sakura","🐉","Mítica","Voador guardião das raízes do céu, lançando fogo rosa de energia Sakura pela boca."],
+["Canhão Sakura","🌸","Mítica · Construção","Construção defensiva de base fixa: só o cano gira mirando, com bala de pétalas em área."],
+["Exército Sombrio","👻","Mítica","Legião de 5 esqueletinhos corpo a corpo e 5 fantasmas que atravessam o campo e explodem ao encostar."],
+["Gabriel","👑","Lendária · Suporte","Rei da Cidade Celeste. Aura de luz protege e fortalece um aliado; ele não ataca torre nem construção."],
+["Kai","🛸","Lendária","Soberania Digital: drone holográfico dourado persegue, acerta e marca o alvo para os aliados."],
+["Kaiser","🌑","Lendária","Guerreiro das sombras que invoca dois clones de si mesmo para lutar como entidades livres."],
+["Kira","🌑","Filha de Nocthar","Criada separada da irmã para servir como arma do Abismo. O caminho dela ainda está sendo escrito."],
+["Reina","👻","Filha de Nocthar","Maga furtiva e translúcida que invoca Fantasmas Sombrios e espera o momento certo para revelar-se."],
+["Trem de Guerra","🚂","Lendária","Máquina de guerra steampunk de carregamento longo e descarga devastadora em área."],
+["Golem Celeste","🪽","Lendária","Tanque voador guardião da Cidade Celeste, feito para segurar a linha de frente pelo céu."]];
+var PODERES_ATUAIS=[
+["Raio Divino","⚡","Poder","Energia celestial concentrada para punir um ponto do campo."],
+["Tornado Sakura","🌪","Poder","Vento de pétalas que gira pelo campo e bagunça a formação inimiga."],
+["Prisão de Gelo","❄","Poder","Gelo que prende o avanço e congela até torre viva por instantes preciosos."],
+["Meteoro Vulcânico","☄","Poder","Também chamado de Bola de Fogo: impacto pesado em área."],
+["Chuva de Flechas Sakura","🏹","Poder","Flechas e pétalas caindo sobre uma região do campo."],
+["Bênção Sakura","💗","Poder","Também chamada de Cura: luz de sakura para sustentar aliados."],
+["Névoa Venenosa","☠","Poder","Névoa que envenena quem permanece dentro dela."],
+["Fúria Carmesim","🔥","Poder","Fúria que acelera o ritmo de quem está lutando."],
+["Terremoto Sakura","🌍","Poder","A terra treme sob tropas e construções."],
+["Vazio Repelente","🌀","Poder","Força do vazio que empurra o perigo para longe."]];
 var DEUSES=[["Sylvaris","sylvaris-god","A deusa árvore"],["Ignivar","ignivar-god","O dragão ancestral"],
 ["Nerith","nerith-god","A baleia dos abismos"],["Ventara","ventara-god","A fênix dos ventos"],
 ["Aurelion","aurelion-god","O kirin solar"],["Nocthar","nocthar-god","O demônio"]];
 
 var ARENAS=[
-["Tutorial","Tutorial Academia","tutorial","Início da jornada","Onde a jornada começa: aprenda a batalhar na Academia, guiado pela Ayumi."],
-["Arena 1","Reino das Cerejeiras","01-cerejeiras","0 troféus","Cerejeiras em flor, rio sereno e as primeiras batalhas pelo Coração Sakura."],
-["Arena 2","Floresta Mística","02-floresta","300 troféus","A floresta mística guarda segredos antigos entre as árvores."],
-["Arena 3","Reino Vulcânico","03-vulcanico","700 troféus","Lava, pedra e fúria no coração do vulcão."],
-["Arena 4","Cidade Cyberpunk","04-cyberpunk","1.200 troféus","Neon, tecnologia e velocidade. Quem hesita perde a torre."],
-["Arena 5","Templo Celestial","05-celestial","1.800 troféus","Acima das nuvens, o templo observa cada batalha."],
-["Arena 6","Reino de Gelo Eterno","06-gelo","2.600 troféus","Gelo eterno e batalhas congelantes."],
-["Arena 7","Deserto das Pirâmides Douradas","07-deserto","3.500 troféus","Areia, ouro e pirâmides antigas."],
-["Arena 8","Ilha Pirata Tempestuosa","08-pirata","4.500 troféus","Tempestade, mar e tesouro em disputa."],
-["Arena 9","Abismo Submarino Luminoso","09-abismo","5.800 troféus","Luzes do fundo do mar guiam a batalha."],
-["Arena 10","Trono do Dragão Sombrio","10-dragao","7.500 troféus","O trono do dragão espera no fim do primeiro trecho da trilha."],
-["Arena 11","Reino Cogumelo","11-cogumelo","10.800 troféus","Cogumelos gigantes, casinhas de fada e riachos de cristal."],
-["Arena 12","Trem Steampunk","12-steampunk","11.500 troféus","Engrenagens, vapor e o trem que nunca para de girar a ilha."],
-["Arena 13","Areia Vermelha","13-areia-vermelha","12.200 troféus","Cânions vermelhos, templos de pedra e um oásis escondido."],
-["Arena 14","Bambu Samurai","14-bambu","13.000 troféus","Floresta de bambu, templos samurai e o portal torii."],
-["Arena 15","Vulcão Verde","15-vulcao-verde","14.000 troféus","O vulcão verde coberto de selva, ruínas e cachoeiras."],
-["Arena 16","Reino Relógio","16-relogio","14.500 troféus","O castelo onde todos os relógios marcam a hora da batalha."],
-["Arena 17","Cidade Coral","17-coral","15.500 troféus","Palácios de coral e cachoeiras no meio do mar turquesa."],
-["Arena 18","Fortaleza Vento","18-vento","16.200 troféus","A fortaleza flutuante dos moinhos, acima das nuvens."],
-["Arena 19","Templo Lua","19-lua","17.000 troféus","O templo da lua crescente e o lago das estrelas."],
-["Arena 20","Cristal Negro","20-cristal-negro","18.500 troféus","A arena final: o castelo sombrio cercado de cristais negros e correntes guarda o topo do arquipélago."]];
+["Tutorial","Tutorial Academia","tutorial","Início da jornada","Onde Sakura, Ayumi e Akira começam: aprenda a batalhar na Academia antes de atravessar as ilhas."],
+["Arena 1","Reino das Cerejeiras","01-cerejeiras","0 troféus","Cerejeiras em flor e as primeiras batalhas pelo Coração Sakura. Aqui Sakura ouve as raízes chamarem."],
+["Arena 2","Floresta Mística","02-floresta","300 troféus","Raízes antigas de Sylvaris guardam caminhos que só aparecem para quem respeita a floresta."],
+["Arena 3","Reino Vulcânico","03-vulcanico","700 troféus","Lava, forjas e guerreiros que não recuam. A mana das profundezas está sendo drenada."],
+["Arena 4","Cidade Cyberpunk","04-cyberpunk","1.200 troféus","Neon, drones e tecnologia convivendo com magia. Kai segue o rastro da mana desviada."],
+["Arena 5","Templo Celestial","05-celestial","1.800 troféus","Acima das nuvens, canções antigas escondem medo — e pistas sobre o sexto deus."],
+["Arena 6","Reino de Gelo Eterno","06-gelo","2.600 troféus","Memórias da primeira guerra contra Nocthar ficaram presas no gelo."],
+["Arena 7","Deserto das Pirâmides Douradas","07-deserto","3.500 troféus","Reis antigos tentaram comprar imortalidade com mana e viraram pó sob o ouro."],
+["Arena 8","Ilha Pirata Tempestuosa","08-pirata","4.500 troféus","Piratas do céu saqueiam rotas de mana enquanto Kaiser observa das sombras."],
+["Arena 9","Abismo Submarino Luminoso","09-abismo","5.800 troféus","Luzes do fundo do mar e sussurros fortes demais para ignorar."],
+["Arena 10","Reino Sombrio","10-dragao","7.500 troféus","Kira e Reina defendem a ilha do pai. Aqui a Sakura Sombria aparece pela primeira vez."],
+["Arena 11","Reino Cogumelo","11-cogumelo","10.800 troféus","Casas redondas, esporos luminosos e uma comunidade que Nocthar tenta virar contra si mesma."],
+["Arena 12","Trem Steampunk","12-steampunk","11.500 troféus","Engrenagens, vapor, fábricas de ajudantes e o Trem de Guerra cruzando a ilha."],
+["Arena 13","Areia Vermelha","13-areia-vermelha","12.200 troféus","Cânions vermelhos guardam ecos de soldados que se recusam a ser esquecidos."],
+["Arena 14","Bambu Samurai","14-bambu","13.000 troféus","Floresta de bambu, templos samurai e o teste de disciplina de Akira."],
+["Arena 15","Vulcão Verde","15-vulcao-verde","14.000 troféus","Floresta e lava crescem juntas. Uma raiz antiga revela o nome da herdeira aprisionada: Rin."],
+["Arena 16","Reino Relógio","16-relogio","14.500 troféus","Engrenagens medem mana, batalhas e os segundos que faltam para as ilhas caírem."],
+["Arena 17","Cidade Coral","17-coral","15.500 troféus","Palácios de coral e jardins de água sobre recifes vivos no céu."],
+["Arena 18","Fortaleza do Vento","18-vento","16.200 troféus","Pontes suspensas e correntes de ar ligam as últimas ilhas. O Dragão Sakura surge nas nuvens."],
+["Arena 19","Templo da Lua","19-lua","17.000 troféus","Sonhos guardados, sacerdotisas da lua e a origem completa do sexto trono."],
+["Arena 20","Cristal Negro","20-cristal-negro","18.500 troféus","A última ilha: raízes negras prendem Rin e a batalha final se aproxima. O desfecho ainda é segredo."]];
 
 var NOTICIAS=[
-["Beta em breve","Versão Beta em desenvolvimento","A próxima etapa do AnimeX Royal já está em desenvolvimento: depois da Alpha Fechada V.0.1.0, vem aí a Versão Beta. Nos bastidores, a Ayumi já ganhou arte chibi oficial, modelo 3D e vídeo girando — veja na página inicial."],
-["Alpha 0.1.0","Alpha Fechada V.0.1.0 no ar","A nova versão do AnimeX Royal entrou em teste fechado com os amigos testadores: lobby com identidade própria, batalha otimizada e o Reino das Cerejeiras como arena principal."],
-["Novo sistema","Passe Sakura chegou","Três trilhas de recompensas — Grátis, Passe Real e Passe Real Premium — com cartas, Ryōs de Ouro, Cristal, Essência de Pet, equipamentos exclusivos, molduras, avatar, título e banner."],
-["Recompensa","Baú Alpha dos testadores","Quem participa da Alpha Fechada recebe o Baú Alpha com carta, Ryōs, Cristal, banner exclusivo e o fone Ultra de quem testou a 0.1.0."],
-["Batalha","Mana Sakura em dobro no minuto final","Ao chegar em 1:00, a Mana Sakura carrega em dobro para os dois lados, com anúncio no campo e selo ×2 na barra."],
-["Batalha","Toda vitória entrega baú","Além do prêmio da trilha, toda vitória entrega um baú — a porcentagem escondida decide só a raridade que vem."],
-["Em breve","Cartas GOD: os deuses aguardam","Sylvaris, Ignivar, Nerith, Ventara, Aurelion e Nocthar já têm arte oficial e moldura celestial, mas ainda não foram liberados nesta versão."],
-["Performance","Jogo mais leve e suave","Otimização da batalha com muitas tropas em campo e remoção de arquivos mortos: o jogo roda liso até em aparelhos intermediários."]];
+["Alpha Fechada","Registro de interesse aberto","O registro de interesse para testers está aberto desde 19/12/2026. Não é conta nem login no jogo, e a Alpha Fechada ainda não tem data pública fechada."],
+["Catálogo atual","55 cartas no reino","O catálogo atual da cópia de trabalho reúne 55 cartas: 39 de personagem, tropa ou construção, 10 poderes e 6 GOD bloqueadas fora da Alpha."],
+["História","A jornada da Sakura pelas 20 ilhas","A história foi reorganizada: deuses antigos, Nocthar como sexto deus, Sakura avançando ilha por ilha com Ayumi e Akira, Sakura Sombria no meio do caminho e Rin aprisionada como grande mistério. O Modo História completo de 20 ilhas e 60 fases está em construção."],
+["Vídeos","AnimeX Royal no YouTube","Clipe oficial e Shorts da Sakura estão no canal AnimeX Royal Oficial (@animexroyalofc). Neste site, os vídeos só carregam depois do clique."],
+["Site","Nova aba: Lobby e Mecânicas","Uma aba nova mostra o lobby, as funções do reino e as mecânicas principais: Mana Sakura, deck de 8, torres, lane, construções, invocados, baús, passe, pets, equipamentos e perfil."],
+["Posicionamento","Não é pay-to-win","O AnimeX Royal nasce com muitas recompensas gratuitas e passe de batalha. Recompensas finais e qualquer venda serão anunciadas só quando estiverem decididas de verdade."],
+["GOD","Os deuses aguardam","Sylvaris, Ignivar, Nerith, Ventara, Aurelion e Nocthar fazem parte da história, mas as cartas GOD continuam bloqueadas fora da Alpha."]];
 
 var GALERIA=[
-["catalogo-cartas.webp","Catálogo oficial","As 40 cartas do jogo: 35 personagens e 5 poderes."],
-["catalogo-god.webp","Cartas GOD","Os seis deuses em forma ancestral — em breve."],
-["catalogo-arenas.webp","Arenas da trilha","Tutorial e Arenas 1 a 10 em arte — a trilha completa vai até a Arena 20."],
+["catalogo-god.webp","Cartas GOD","Os seis deuses da história — bloqueados fora da Alpha."],
+["catalogo-arenas.webp","Arenas da trilha","Tutorial e Arenas 1 a 10 em arte — a jornada completa vai até a Arena 20."],
 ["catalogo-equip.webp","Equipamentos","Equipamentos em 6 espaços por personagem."],
-["baus.webp","Baús do reino","Comum, Raro, Épico, Lendário e Especial — mais o Baú Diário e o Baú Alpha."],
+["baus.webp","Baús do reino","Baús e mochila de baús pendentes sem teto."],
 ["moedas.webp","Ryōs de Ouro e Cristal","As duas moedas oficiais do AnimeX Royal."],
-["pets.webp","Pets","Companheiros que lutam ao lado do Rei."],
-["avatares.webp","Avatares","20 avatares para o perfil do jogador."],
-["molduras.webp","Molduras de arena","Uma moldura para cada arena conquistada."],
-["passe.webp","Passe Sakura","Prêmios das trilhas Grátis, Real e Real Premium."],
-["banners.webp","Banners de arena","10 banners desbloqueados ao subir de arena."],
-["pacotes.webp","Pacotes da loja","Safira, Quartzo e Ametista, com limite semanal."],
-["lobby.webp","Lobby oficial","A arena atual no centro, como manda o reino."],
+["pets.webp","Pets","Companheiros do Rei e Essência de Pet."],
+["avatares.webp","Avatares","Avatares para o perfil do jogador."],
+["molduras.webp","Molduras de arena","Molduras ligadas às conquistas da trilha."],
+["passe.webp","Passe Sakura","Trilhas Grátis, Real e Real Premium em definição final de recompensas."],
+["banners.webp","Banners de arena","Banners ligados ao avanço pelas arenas."],
+["lobby.webp","Lobby oficial","A arena atual no centro, com as funções do reino ao redor."],
 ["batalha.webp","HUD de batalha","Mana Sakura, torres e tropas em tempo real."],
-["ayumi-arte-chibi.webp","Ayumi chibi — arte oficial","A nova arte da assassina, base do modelo 3D em desenvolvimento."],
-["ayumi-modelo-3d.webp","Ayumi — modelo 3D","O modelo 3D da Ayumi antes da textura final, direto dos bastidores."],
+["ayumi-arte-chibi.webp","Ayumi chibi — arte oficial","A assassina protagonista em arte chibi."],
 ["kenji-frente.webp","Kenji — arte oficial","Referência frontal do Guerreiro."],
-["sakura-frente.webp","Sakura — arte oficial","Referência frontal da Maga."]];
+["sakura-frente.webp","Sakura — arte oficial","Referência frontal da protagonista."]];
 
-var ASSETS={};(function(){var M={"assets/cartas/akira.webp": 27, "assets/cartas/aurelion-god.webp": 28, "assets/cartas/ayumi.webp": 29, "assets/cartas/daiki.webp": 30, "assets/cartas/daisuke.webp": 31, "assets/cartas/elina.webp": 32, "assets/cartas/fogo-sombrio.webp": 33, "assets/cartas/fumio.webp": 34, "assets/cartas/gabriel.webp": 35, "assets/cartas/goro.webp": 36, "assets/cartas/haru.webp": 37, "assets/cartas/hina.webp": 38, "assets/cartas/ignivar-god.webp": 39, "assets/cartas/kael.webp": 40, "assets/cartas/kai.webp": 41, "assets/cartas/kaito.webp": 42, "assets/cartas/kenji.webp": 43, "assets/cartas/kira.webp": 44, "assets/cartas/luna.webp": 45, "assets/cartas/marin.webp": 46, "assets/cartas/mayumi.webp": 47, "assets/cartas/mei.webp": 48, "assets/cartas/misa.webp": 49, "assets/cartas/momo.webp": 50, "assets/cartas/nami.webp": 51, "assets/cartas/nerith-god.webp": 52, "assets/cartas/nocthar-god.webp": 53, "assets/cartas/poder-celestial.webp": 54, "assets/cartas/raio-divino.webp": 55, "assets/cartas/raito.webp": 56, "assets/cartas/reika.webp": 57, "assets/cartas/reina.webp": 58, "assets/cartas/renji.webp": 59, "assets/cartas/reo.webp": 60, "assets/cartas/riku.webp": 61, "assets/cartas/rin.webp": 62, "assets/cartas/ryuu.webp": 63, "assets/cartas/sakura.webp": 64, "assets/cartas/sylvaris-god.webp": 65, "assets/cartas/takeshi.webp": 66, "assets/cartas/teleporte.webp": 67, "assets/cartas/toma.webp": 68, "assets/cartas/ventara-god.webp": 69, "assets/cartas/vento-absoluto.webp": 70, "assets/cartas/yuki.webp": 71, "assets/cartas/yuri.webp": 72, "assets/arenas/01-cerejeiras.webp": 0, "assets/arenas/02-floresta.webp": 1, "assets/arenas/03-vulcanico.webp": 2, "assets/arenas/04-cyberpunk.webp": 3, "assets/arenas/05-celestial.webp": 4, "assets/arenas/06-gelo.webp": 5, "assets/arenas/07-deserto.webp": 6, "assets/arenas/08-pirata.webp": 7, "assets/arenas/09-abismo.webp": 8, "assets/arenas/10-dragao.webp": 9, "assets/arenas/11-cogumelo.webp": 10, "assets/arenas/12-steampunk.webp": 11, "assets/arenas/13-areia-vermelha.webp": 12, "assets/arenas/14-bambu.webp": 13, "assets/arenas/15-vulcao-verde.webp": 14, "assets/arenas/16-relogio.webp": 15, "assets/arenas/17-coral.webp": 16, "assets/arenas/18-vento.webp": 17, "assets/arenas/19-lua.webp": 18, "assets/arenas/20-cristal-negro.webp": 19, "assets/arenas/tutorial.webp": 20, "assets/catalogo-cartas.webp": 74, "assets/catalogo-god.webp": 76, "assets/catalogo-arenas.webp": 73, "assets/catalogo-equip.webp": 75, "assets/baus.webp": 26, "assets/moedas.webp": 80, "assets/pets.webp": 84, "assets/avatares.webp": 21, "assets/molduras.webp": 81, "assets/passe.webp": 83, "assets/banners.webp": 24, "assets/pacotes.webp": 82, "assets/lobby.webp": 78, "assets/batalha.webp": 25, "assets/ayumi-arte-chibi.webp": 22, "assets/ayumi-modelo-3d.webp": 23, "assets/kenji-frente.webp": 77, "assets/sakura-frente.webp": 90};Object.keys(M).forEach(function(k){ASSETS[k]=window.__AXA[M[k]]});window.__AXA.forEach(function(u,n){ASSETS["__AX"+n+"__"]=u})})();function fixAssets(root){(root||document).querySelectorAll("[data-asset]").forEach(function(e){var u=ASSETS[e.getAttribute("data-asset")];if(u&&e.getAttribute("src")!==u)e.setAttribute("src",u)});(root||document).querySelectorAll("[data-poster]").forEach(function(e){var u=ASSETS[e.getAttribute("data-poster")];if(u)e.setAttribute("poster",u)})}
+var ASSETS={};(function(){var M={"assets/cartas/akira.webp": 27, "assets/cartas/aurelion-god.webp": 28, "assets/cartas/ayumi.webp": 29, "assets/cartas/daiki.webp": 30, "assets/cartas/daisuke.webp": 31, "assets/cartas/elina.webp": 32, "assets/cartas/fumio.webp": 34, "assets/cartas/gabriel.webp": 35, "assets/cartas/goro.webp": 36, "assets/cartas/haru.webp": 37, "assets/cartas/hina.webp": 38, "assets/cartas/ignivar-god.webp": 39, "assets/cartas/kael.webp": 40, "assets/cartas/kai.webp": 41, "assets/cartas/kaito.webp": 42, "assets/cartas/kenji.webp": 43, "assets/cartas/kira.webp": 44, "assets/cartas/luna.webp": 45, "assets/cartas/mayumi.webp": 47, "assets/cartas/mei.webp": 48, "assets/cartas/misa.webp": 49, "assets/cartas/nami.webp": 51, "assets/cartas/nerith-god.webp": 52, "assets/cartas/nocthar-god.webp": 53, "assets/cartas/reika.webp": 57, "assets/cartas/reina.webp": 58, "assets/cartas/renji.webp": 59, "assets/cartas/reo.webp": 60, "assets/cartas/riku.webp": 61, "assets/cartas/rin.webp": 62, "assets/cartas/sakura.webp": 64, "assets/cartas/sylvaris-god.webp": 65, "assets/cartas/takeshi.webp": 66, "assets/cartas/toma.webp": 68, "assets/cartas/ventara-god.webp": 69, "assets/cartas/yuki.webp": 71, "assets/cartas/yuri.webp": 72, "assets/arenas/01-cerejeiras.webp": 0, "assets/arenas/02-floresta.webp": 1, "assets/arenas/03-vulcanico.webp": 2, "assets/arenas/04-cyberpunk.webp": 3, "assets/arenas/05-celestial.webp": 4, "assets/arenas/06-gelo.webp": 5, "assets/arenas/07-deserto.webp": 6, "assets/arenas/08-pirata.webp": 7, "assets/arenas/09-abismo.webp": 8, "assets/arenas/10-dragao.webp": 9, "assets/arenas/11-cogumelo.webp": 10, "assets/arenas/12-steampunk.webp": 11, "assets/arenas/13-areia-vermelha.webp": 12, "assets/arenas/14-bambu.webp": 13, "assets/arenas/15-vulcao-verde.webp": 14, "assets/arenas/16-relogio.webp": 15, "assets/arenas/17-coral.webp": 16, "assets/arenas/18-vento.webp": 17, "assets/arenas/19-lua.webp": 18, "assets/arenas/20-cristal-negro.webp": 19, "assets/arenas/tutorial.webp": 20, "assets/catalogo-cartas.webp": 74, "assets/catalogo-god.webp": 76, "assets/catalogo-arenas.webp": 73, "assets/catalogo-equip.webp": 75, "assets/baus.webp": 26, "assets/moedas.webp": 80, "assets/pets.webp": 84, "assets/avatares.webp": 21, "assets/molduras.webp": 81, "assets/passe.webp": 83, "assets/banners.webp": 24, "assets/pacotes.webp": 82, "assets/lobby.webp": 78, "assets/batalha.webp": 25, "assets/ayumi-arte-chibi.webp": 22, "assets/ayumi-modelo-3d.webp": 23, "assets/kenji-frente.webp": 77, "assets/sakura-frente.webp": 90};Object.keys(M).forEach(function(k){ASSETS[k]=window.__AXA[M[k]]});window.__AXA.forEach(function(u,n){ASSETS["__AX"+n+"__"]=u})})();function fixAssets(root){(root||document).querySelectorAll("[data-asset]").forEach(function(e){var u=ASSETS[e.getAttribute("data-asset")];if(u&&e.getAttribute("src")!==u)e.setAttribute("src",u)});(root||document).querySelectorAll("[data-poster]").forEach(function(e){var u=ASSETS[e.getAttribute("data-poster")];if(u)e.setAttribute("poster",u)})}
 /* ================= helpers ================= */
 function el(html){var d=document.createElement("div");d.innerHTML=html;return d.firstElementChild}
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
@@ -470,22 +498,34 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")closeOverlay
 function downloadMsg(){
   openOverlay('<div class="modal"><button class="x" aria-label="Fechar">✕</button>'+
   '<img class="logo" data-asset="__AX79__" alt="AnimeX Royal">'+
-  '<div class="seal"><small>AnimeX Royal</small><b>ALPHA FECHADA</b><span>V.0.1.0</span></div>'+
-  '<h3>Download em breve</h3><p>O ANIMEX ROYAL está atualmente em sua fase ALPHA FECHADA. O acesso ao jogo será disponibilizado futuramente. Fique atento às próximas atualizações!</p>'+
+  '<div class="seal"><small>AnimeX Royal</small><b>ALPHA FECHADA</b><span>Em desenvolvimento</span></div>'+
+  '<h3>Acesso à Alpha</h3><p>O AnimeX Royal está em Alpha Fechada e desenvolvimento. Não há download público nem data pública fechada anunciada. Quem quiser testar pode deixar o registro de interesse.</p>'+
   '<button class="btn btn-gold" onclick="go(\'noticias\');closeOverlay()">Ver notícias</button></div>');
 }
 function registroMsg(){
   openOverlay('<div class="modal"><button class="x" aria-label="Fechar">✕</button>'+
   '<img class="logo" data-asset="__AX79__" alt="AnimeX Royal">'+
-  '<div class="seal"><small>AnimeX Royal</small><b>ALPHA FECHADA</b><span>Registro aberto 19/12/2026 · Alpha: data a anunciar</span></div>'+
-  '<h3>Registro de interesse</h3><p>Em <b>19/12/2026</b> abriu o registro de interesse para testers da Alpha Fechada (data a anunciar): a lista de quem quer participar dos testes. Não é conta nem login no jogo.</p>'+
-  '<p style="font-size:13.5px">Registro aberto 19/12/2026 · Alpha Fechada: data a anunciar.</p>'+
+  '<div class="seal"><small>AnimeX Royal</small><b>ALPHA FECHADA</b><span>Registro aberto 19/12/2026 · Alpha: sem data pública fechada</span></div>'+
+  '<h3>Registro de interesse</h3><p>Em <b>19/12/2026</b> abriu o registro de interesse para testers da Alpha Fechada (sem data pública fechada): a lista de quem quer participar dos testes. Não é conta nem login no jogo.</p>'+
+  '<p style="font-size:13.5px">Registro aberto 19/12/2026 · Alpha Fechada sem data pública fechada.</p>'+
   '<button class="btn btn-gold" onclick="closeOverlay()">Entendi</button></div>');
 }
 function lightbox(src,title){
   openOverlay('<figure class="lightbox" style="margin:0"><button class="x" aria-label="Fechar">✕</button>'+
   '<img src="'+src+'" alt="'+esc(title)+'"><figcaption>'+esc(title)+'</figcaption></figure>');
 }
+function ytCard(id,title,desc,chip,portrait){
+ return '<article class="card video-card"><div class="yt-facade'+(portrait?' portrait':'')+'">'
+ +'<button class="yt-play" data-yt="'+id+'" aria-label="Assistir no YouTube: '+esc(title)+'">▶</button><span>Clique para assistir no YouTube</span></div>'
+ +'<div class="body"><h3>'+esc(title)+'</h3><p>'+desc+'</p>'
+ +'<div class="chips"><span class="chip">'+esc(chip)+'</span><span class="chip">AnimeX Royal Oficial · @animexroyalofc</span></div>'
+ +'<p style="margin-top:12px"><a href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener noreferrer">Abrir no YouTube ↗</a></p></div></article>';
+}
+document.addEventListener("click",function(e){
+ var b=e.target.closest?e.target.closest("[data-yt]"):null;if(!b)return;
+ var box=b.parentElement;var id=b.getAttribute("data-yt");
+ box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" title="Vídeo do AnimeX Royal no YouTube" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
+});
 function cardModal(name,file,type,note){
   openOverlay('<div class="modal card-modal"><button class="x" aria-label="Fechar">✕</button>'+
   '<img src="'+ASSETS['assets/cartas/'+file+'.webp']+'" alt="Carta '+esc(name)+'">'+
@@ -500,43 +540,43 @@ function cardModal(name,file,type,note){
 var PAGES={};
 PAGES.inicio=function(){return `
 <div class="hero"><div class="hero-bg"></div><div class="hero-in">
-  <div class="seal"><small>AnimeX Royal</small><b>ALPHA FECHADA</b><span>V.0.1.0</span></div>
-  <span class="beta-pill">🌸 Versão Beta em breve</span>
+  <div class="seal"><small>AnimeX Royal</small><b>ALPHA FECHADA</b><span>Em desenvolvimento</span></div>
+  <span class="beta-pill">🌸 Alpha Fechada em desenvolvimento</span>
   <div class="registro-cta" id="registro-alpha-fechada">
     <a class="btn btn-registro" href="registro-alpha-fechada.html">
       <span>🌸 ABERTO REGISTROS — Registro aberto 19/12/2026</span>
-      <small>Alpha Fechada: data a anunciar · Registro de interesse para testers</small>
+      <small>Alpha Fechada sem data pública fechada · Registro de interesse para testers</small>
     </a>
   </div>
   <img class="hero-logo" data-asset="__AX79__" alt="AnimeX Royal">
   <h1>Batalhas que <span class="g">florescem</span>,<br>reinos que <span class="p">caem</span></h1>
-  <p class="lead">Estratégia em tempo real no Arquipélago das Sakuras: monte seu deck, invoque heróis em 3D,
-  derrube as torres inimigas e proteja o Coração Sakura das garras de Nocthar.</p>
+  <p class="lead">Estratégia em tempo real no Arquipélago das Sakuras: monte seu deck de 8, invoque heróis com Mana Sakura, derrube as torres inimigas e avance com Sakura, Ayumi e Akira contra os sussurros de Nocthar.</p>
   <div class="hero-ctas">
-    <button class="btn btn-gold" onclick="downloadMsg()">⬇ Download em breve</button>
+    <button class="btn btn-gold" onclick="downloadMsg()">🧪 Acesso à Alpha</button>
     <button class="btn btn-ghost" onclick="go('sobre')">Conhecer o jogo ✦</button>
     <button class="btn btn-ghost" onclick="go('como-jogar')">Como jogar ⚔</button>
   </div>
   <div class="hero-stats">
-    <div class="stat"><b>40</b><span>Cartas oficiais</span></div>
-    <div class="stat"><b>35</b><span>Personagens</span></div>
+    <div class="stat"><b>55</b><span>Cartas do catálogo</span></div>
+    <div class="stat"><b>39+10</b><span>Personagens/tropas + poderes</span></div>
     <div class="stat"><b>21</b><span>Arenas · Tutorial + 1 a 20</span></div>
-    <div class="stat"><b>30</b><span>Fases de história</span></div>
-    <div class="stat"><b>6</b><span>Deuses GOD · em breve</span></div>
+    <div class="stat"><b>20</b><span>Ilhas da jornada</span></div>
+    <div class="stat"><b>6</b><span>GOD bloqueadas</span></div>
   </div>
 </div></div>
 
 <section><div class="wrap">
   ${secHead("Explore o reino","Cada assunto, <em>sua aba</em>","Toque num atalho para abrir direto a aba — sem rolar a página inteira.")}
   <div class="shortcuts">
-    ${[["cartas","__AX74__","Cartas","40 oficiais"],
+    ${[["cartas","__AX74__","Cartas","55 no catálogo"],
        ["arenas","__AX0__","Arenas","21 na trilha"],
-       ["historia","__AX25__","História","30 fases"],
+       ["historia","__AX25__","História","20 ilhas"]
+       ["lobby-mecanicas","__AX78__","Lobby e Mecânicas","Funções do reino"],,
        ["equipamentos","__AX75__","Equipamentos","6 espaços"],
        ["baus","__AX26__","Baús","Recompensas"],
        ["passe","__AX83__","Passe Sakura","3 trilhas"],
        ["pets","__AX84__","Pets","Ao lado do Rei"],
-       ["loja","__AX82__","Loja","Pacotes e cartas"],
+       ["loja","__AX82__","Loja","6 espaços · 24h"],
        ["como-jogar","__AX25__","Como Jogar","Torres e Mana"],
        ["modos","__AX20__","Modos","Batalha e História"]].map(function(a){
       return '<button class="shortcut" onclick="go(\''+a[0]+'\')"><img loading="lazy" data-asset="'+a[1]+'" alt=""><span>'+a[2]+'<small>'+a[3]+'</small></span></button>'}).join("")}
@@ -544,32 +584,25 @@ PAGES.inicio=function(){return `
 </div></section>
 
 <section style="padding-top:0"><div class="wrap">
-  ${secHead("Em destaque","Trailer da <em>Alpha Fechada</em>","Ayumi, Sakura e Kenji lideram o reino. O registro de interesse para testers abriu em 19/12/2026 — Alpha Fechada: data a anunciar.")}
-  <article class="card video-card home-video">
-    <video controls playsinline preload="none" data-poster="__AX86__" data-asset="__AX87__" aria-label="Trailer da Alpha Fechada do AnimeX Royal — registro aberto em 19/12/2026"></video>
-    <div class="body">
-      <div><h3>Trailer da Alpha Fechada</h3>
-      <p>Heróis 3D entram em batalha no Arquipélago das Sakuras. Toque para assistir com som — o registro abriu em <b>19/12/2026</b> — Alpha Fechada: data a anunciar.</p>
-      <div class="chips"><span class="chip">Trailer oficial</span><span class="chip">45 segundos</span><span class="chip">Registro aberto 19/12/2026</span></div></div>
-      <button class="btn btn-gold" onclick="go('registro')">🌸 ABERTO REGISTROS — 19/12/2026</button>
-    </div>
-  </article>
-</div></section>
+  ${secHead("Em destaque","Clipe oficial no <em>YouTube</em>","Assista no canal AnimeX Royal Oficial (@animexroyalofc). O vídeo só carrega depois do clique — sem iframe pesado abrindo junto com a página.")}
+  <div class="home-video">${ytCard("NXeajyWi6_E","Clipe oficial do AnimeX Royal","O clipe oficial do reino, direto do YouTube. Depois de assistir, o registro de interesse para testers continua aberto desde <b>19/12/2026</b> — Alpha Fechada sem data pública fechada.","Clipe oficial · YouTube",false)}</div>
+  <div style="text-align:center;margin-top:22px"><button class="btn btn-gold" onclick="go('registro')">🌸 Registro de interesse da Alpha</button></div>
+  </div></section>
 
 <section style="padding-top:0"><div class="wrap">
-  ${secHead("Personagens","Ayumi e Sakura <em>em destaque</em>","A assassina protagonista e a maga guardiã das cerejeiras, nas artes oficiais das cartas.")}
+  ${secHead("Personagens","Sakura, Ayumi e Akira <em>em destaque</em>","A protagonista acima de todos e os amigos que atravessam as ilhas com ela.")}
   <div class="duo">
     <article class="card hero-card"><img loading="lazy" data-asset="__AX29__" alt="Carta oficial da Ayumi">
-      <div class="body"><h3>Ayumi</h3><p>Assassina de cabelos pretos e olhos vermelhos. Sua habilidade de destaque é o Golpe Sombrio.</p>
-      <button class="link" onclick="go('cartas')">Ver as 40 cartas →</button></div></article>
+      <div class="body"><h3>Ayumi</h3><p>Assassina de cabelos pretos e olhos vermelhos, melhor amiga da Sakura. Sua habilidade de destaque é o Golpe Sombrio.</p>
+      <button class="link" onclick="go('cartas')">Ver o catálogo de 55 cartas →</button></div></article>
     <article class="card hero-card"><img loading="lazy" data-asset="__AX64__" alt="Carta oficial da Sakura">
-      <div class="body"><h3>Sakura</h3><p>A Maga de cabelos rosas, guardiã da energia das cerejeiras.</p>
-      <button class="link" onclick="go('cartas')">Ver as 40 cartas →</button></div></article>
+      <div class="body"><h3>Sakura</h3><p>Protagonista acima de todos: maga nascida de uma pétala viva de Sylvaris, no centro da guerra contra Nocthar.</p>
+      <button class="link" onclick="go('cartas')">Ver o catálogo de 55 cartas →</button></div></article>
   </div>
   <div class="arena-strip" style="margin-top:20px">
     <figure><img loading="lazy" data-asset="__AX0__" alt="Arena 1 — Reino das Cerejeiras"><figcaption>Arena 1 · Cerejeiras</figcaption></figure>
     <figure><img loading="lazy" data-asset="__AX3__" alt="Arena 4 — Cidade Cyberpunk"><figcaption>Arena 4 · Cyberpunk</figcaption></figure>
-    <figure><img loading="lazy" data-asset="__AX9__" alt="Arena 10 — Trono do Dragão Sombrio"><figcaption>Arena 10 · Dragão Sombrio</figcaption></figure>
+    <figure><img loading="lazy" data-asset="__AX9__" alt="Arena 10 — Reino Sombrio"><figcaption>Arena 10 · Reino Sombrio</figcaption></figure>
   </div>
   <div style="text-align:center;margin-top:26px"><button class="btn btn-ghost" onclick="go('arenas')">Ver as 21 arenas</button></div>
 </div></section>
@@ -577,8 +610,8 @@ PAGES.inicio=function(){return `
 <section style="padding-top:0"><div class="wrap">
   <article class="card feature">
     <div class="thumb"><span class="tag">Em desenvolvimento</span><img loading="lazy" data-asset="__AX88__" alt="Modelo 3D da Ayumi em desenvolvimento"></div>
-    <div class="body"><h3>Ayumi ganhando vida em 3D</h3>
-    <p>Nos bastidores, a nova arte chibi da assassina já virou modelo 3D — e a Versão Beta está em desenvolvimento.</p>
+    <div class="body"><h3>Personagens ganhando vida</h3>
+    <p>Nos bastidores, cartas novas, sprites e vídeos de personagem mostram o reino crescendo durante a Alpha Fechada.</p>
     <div><button class="link" onclick="go('bastidores')">Ver os bastidores →</button></div></div>
   </article>
 </div></section>
@@ -586,7 +619,7 @@ PAGES.inicio=function(){return `
 <section style="padding-top:0"><div class="wrap">
   <div class="cta-band">
     <h2>O Coração Sakura precisa de você</h2>
-    <p>A Alpha Fechada está em andamento e o registro de interesse para testers abriu em 19/12/2026 — Alpha Fechada: data a anunciar.</p>
+    <p>A Alpha Fechada está em andamento e o registro de interesse para testers abriu em 19/12/2026 — Alpha Fechada sem data pública fechada.</p>
     <div class="hero-ctas" style="justify-content:center">
       <button class="btn btn-gold" onclick="go('registro')">🌸 ABERTO REGISTROS — 19/12/2026</button>
       <button class="btn btn-ghost" onclick="go('comunidade')">Entrar na comunidade</button>
@@ -601,9 +634,8 @@ PAGES.sobre=function(){return `
     <img class="frame" data-asset="__AX0__" alt="Reino das Cerejeiras, arena principal">
     <div><h2>Proteja o <em>Coração Sakura</em></h2>
     <p>No Arquipélago das Sakuras, ilhas flutuantes guardam o Coração Sakura — a fonte da Mana que move o reino.
-    O demônio <b>Nocthar</b> quer tomá-lo, e nem todos os heróis lutam do mesmo lado: alguns trabalham para ele.</p>
-    <p>Você comanda as torres do seu reino, invoca personagens em 3D com a Mana Sakura e precisa derrubar as
-    torres inimigas antes que derrubem as suas.</p>
+    <b>Nocthar</b>, o sexto deus banido para o Abismo, quer tomar o Coração — e nem todos começam do mesmo lado: alguns ouvem os sussurros dele.</p>
+    <p>Você comanda as torres do seu reino, invoca personagens com a Mana Sakura e precisa derrubar as torres inimigas antes que derrubem as suas. Fora da batalha, Sakura avança ilha por ilha com Ayumi e Akira para descobrir por que a mana está apagando.</p>
     <ul class="checks">
       <li>Partidas em tempo real, com movimentação livre das tropas pelo campo</li>
       <li>No minuto final, a Mana Sakura carrega em dobro para os dois lados</li>
@@ -614,14 +646,14 @@ PAGES.sobre=function(){return `
 </div></section>
 <section style="padding-top:0"><div class="wrap">
   <div class="grid g3">
-    ${[["🃏","Coleção de cartas","40 cartas oficiais — 35 personagens e 5 poderes — cada uma com história, raridade pela cor da moldura e nível próprio.","cartas"],
+    ${[["🃏","Coleção de cartas","55 cartas no catálogo atual: 39 de personagem, tropa ou construção, 10 poderes e 6 GOD bloqueadas fora da Alpha.","cartas"],
        ["🏆","Arenas e troféus","21 arenas na trilha — Tutorial e Arenas 1 a 20. Suba de arena e libere as cartas de cada uma nos baús.","arenas"],
        ["🛡","Equipamentos","6 espaços por personagem — elmo, armadura, bota, luva, espada e amuleto — com bônus de vida, ataque, defesa e velocidade.","equipamentos"],
-       ["📖","Modo História","30 fases em 10 capítulos ligando as ilhas, os personagens e a guerra contra Nocthar.","historia"],
+       ["📖","Modo História","Jornada completa em construção: desenho de 20 ilhas e 60 fases ligando deuses, personagens e a guerra contra Nocthar.","historia"],
        ["🎁","Baús e recompensas","Baús de raridade, Baú Diário, Baú Alpha e baú garantido a cada vitória.","baus"],
        ["🌸","Passe Sakura","Três trilhas de prêmios com pet exclusivo, equipamentos únicos, molduras e banner da temporada.","passe"],
        ["⚔","Como jogar","Batalha em tempo real: invoque com Mana Sakura, derrube as torres Princesa e depois a do Rei.","como-jogar"],
-       ["🗺","Modos de jogo","Batalha, Modo História com 30 fases, tutorial com a Ayumi — e o Online, em breve.","modos"]].map(function(c){
+       ["🗺","Modos de jogo","Batalha, Modo História em construção, tutorial com a Ayumi e Online ainda sem data pública.","modos"]].map(function(c){
       return '<article class="card"><div class="body"><div class="icon" style="margin-bottom:14px">'+c[0]+'</div><h3>'+c[1]+'</h3><p>'+c[2]+'</p><button class="link" onclick="go(\''+c[3]+'\')">Explorar →</button></div></article>'}).join("")}
   </div>
 </div></section>
@@ -633,8 +665,8 @@ PAGES.sobre=function(){return `
     <ul class="checks">
       <li>Desenvolvimento em HTML5, execução pelo navegador</li>
       <li>Experiência mobile em primeiro lugar</li>
-      <li>Projeto em Alpha Fechada — versão atual V.0.1.0</li>
-      <li>Personagens em 3D em pé no campo de batalha</li>
+      <li>Projeto em Alpha Fechada e desenvolvimento contínuo</li>
+      <li>Personagens em pé no campo, com movimentação livre</li>
     </ul></div>
     <img class="frame" data-asset="__AX78__" alt="Lobby oficial do AnimeX Royal">
   </div>
@@ -649,41 +681,32 @@ PAGES.sobre=function(){return `
 
 PAGES.gameplay=function(){return `
 <section><div class="wrap">
-  ${secHead("Gameplay","O jogo <em>em movimento</em>","Dois vídeos oficiais em tela de cinema: a apresentação da Alpha Fechada e o trailer da batalha com os deuses ancestrais.")}
-  <div class="grid g2">
-    <article class="card video-card">
-      <video controls playsinline preload="none" data-poster="__AX85__" data-asset="__AX91__" aria-label="Vídeo de apresentação do AnimeX Royal — Versão Alpha 0.1.0 em desenvolvimento"></video>
-      <div class="body"><h3>Conheça o AnimeX Royal</h3>
-      <p>Apresentação oficial do jogo: as ilhas flutuantes do Arquipélago das Sakuras e o selo da Versão Alpha 0.1.0, em desenvolvimento.</p>
-      <div class="chips"><span class="chip">Apresentação oficial</span><span class="chip">19 segundos</span><span class="chip">Alpha 0.1.0</span></div></div>
-    </article>
-    <article class="card video-card">
-      <video controls playsinline preload="none" data-poster="__AX89__" data-asset="__AX93__" aria-label="Trailer oficial do AnimeX Royal — batalha e deuses ancestrais"></video>
-      <div class="body"><h3>Veja o jogo em ação</h3>
-      <p>Trailer cinematográfico oficial: heróis em 3D batalhando na ponte das cerejeiras e os deuses ancestrais despertando sobre o reino.</p>
-      <div class="chips"><span class="chip">Trailer oficial</span><span class="chip">30 segundos</span><span class="chip">Tela de cinema</span></div></div>
-    </article>
+  ${secHead("Gameplay","O jogo <em>em movimento</em>","Vídeos oficiais do canal AnimeX Royal Oficial (@animexroyalofc). Nada de vídeo local pesado: clique numa fachada para carregar o YouTube só na hora de assistir.")}
+  <div class="grid g3">
+    ${ytCard("NXeajyWi6_E","Clipe oficial do AnimeX Royal","O clipe oficial do reino no YouTube: música, identidade sakura e o chamado para defender o Coração.","Clipe oficial",false)}
+    ${ytCard("Inrmkcqmq2c","Sakura em destaque","Shorts da Sakura protagonista com sprites reais da personagem. Sem custo de mana anunciado: balanceamento ainda está em ajuste.","Shorts · Sakura",true)}
+    ${ytCard("mPVhTX4bxlo","Shorts do AnimeX Royal","Vídeo curto anterior do canal oficial, para acompanhar a evolução pública do reino.","Shorts · Canal oficial",true)}
   </div>
   <div class="cta-band" style="margin-top:44px">
-    <h2>Quer jogar?</h2>
-    <p>O acesso ainda é restrito aos testadores da Alpha Fechada V.0.1.0. Fique atento às notícias para saber quando os portões abrem.</p>
-    <button class="btn btn-gold" onclick="downloadMsg()">⬇ Download em breve</button>
+    <h2>Quer acompanhar de perto?</h2>
+    <p>O acesso ao jogo ainda é restrito aos testadores autorizados da Alpha Fechada. O registro de interesse está aberto desde 19/12/2026 e não é conta nem login.</p>
+    <div class="hero-ctas" style="justify-content:center"><a class="btn btn-gold" href="https://www.youtube.com/@animexroyalofc" target="_blank" rel="noopener noreferrer">▶ Canal @animexroyalofc</a><button class="btn btn-ghost" onclick="go('registro')">Registro de interesse</button></div>
   </div>
 </div></section>`};
 
-
 PAGES["como-jogar"]=function(){return `
 <section><div class="wrap">
-  ${secHead("Como jogar","Batalha de cartas <em>em tempo real</em>","Monte seu deck, invoque heróis com a Mana Sakura e derrube as torres inimigas antes que derrubem as suas.")}
+  ${secHead("Como jogar","Batalha de cartas <em>em tempo real</em>","Monte seu deck de 8 cartas, invoque com a Mana Sakura e derrube as torres inimigas antes que derrubem as suas.")}
   <div class="two-col">
     <img class="frame" data-asset="__AX25__" alt="Batalha oficial do AnimeX Royal, com torres e tropas no campo">
     <div><h2>Princesa primeiro, <em>depois o Rei</em></h2>
-    <p>Cada lado defende <b>duas torres Princesa</b> e a <b>torre do Rei</b> no centro. Suas tropas avançam
-    pelo campo e atacam a frente da torre inimiga — e o Rei só vira alvo depois que uma Princesa cai.</p>
+    <p>Cada lado defende <b>duas torres Princesa</b> e a <b>torre do Rei</b> no centro. O Rei começa dormente e só vira alvo depois que uma Princesa cai. As tropas se movem livremente pelo campo, respeitando pontes, rio e lane.</p>
     <ul class="checks">
       <li>Derrubar uma Princesa libera mais área do campo para invocar cartas</li>
       <li>Carta pode ser colocada na ponte — mas não na água</li>
       <li>Tropa focada numa torre continua nela, sem trocar de alvo à toa</li>
+      <li>Construções ficam apoiadas no chão da arena; invocados são entidades livres</li>
+      <li>Quem atravessa por uma lane não volta para defender a outra como se nada tivesse acontecido</li>
       <li>Vence quem derruba mais torres — derrubar o Rei encerra na hora</li>
     </ul></div>
   </div>
@@ -691,7 +714,7 @@ PAGES["como-jogar"]=function(){return `
 <section style="padding-top:0"><div class="wrap">
   ${secHead("Passo a passo","Da primeira carta <em>à vitória</em>")}
   <div class="process">
-    ${[["🃏","1. Monte o deck","Escolha as cartas que combinam com o seu estilo: ataque, defesa e poderes."],
+    ${[["🃏","1. Monte o deck","Escolha 8 cartas que combinam com o seu estilo: ataque, defesa, construções e poderes."],
        ["🌸","2. Junte Mana Sakura","A energia carrega com o tempo. Cada carta custa Mana para entrar em campo."],
        ["⚔","3. Invoque e avance","Solte os heróis no seu lado do campo e avance pelas pontes."],
        ["👑","4. Derrube as torres","Princesa primeiro; com uma no chão, o caminho para o Rei se abre."],
@@ -708,7 +731,7 @@ PAGES["como-jogar"]=function(){return `
   </div>
   <div class="cta-band" style="margin-top:44px">
     <h2>Pronto para a primeira batalha?</h2>
-    <p>Veja os modos de jogo e conheça as 40 cartas que vão lutar ao seu lado.</p>
+    <p>Veja os modos de jogo e conheça o catálogo de 55 cartas e os destaques do reino.</p>
     <div class="hero-ctas" style="justify-content:center">
       <button class="btn btn-gold" onclick="go('modos')">Ver os modos</button>
       <button class="btn btn-ghost" onclick="go('cartas')">Conhecer as cartas</button>
@@ -718,21 +741,58 @@ PAGES["como-jogar"]=function(){return `
 
 PAGES.modos=function(){return `
 <section><div class="wrap">
-  ${secHead("Modos de jogo","Quatro jeitos de <em>defender o reino</em>","Batalha, história e tutorial já fazem parte da Alpha Fechada. O Online vem depois — em breve.")}
+  ${secHead("Modos de jogo","Quatro jeitos de <em>defender o reino</em>","Batalha e tutorial fazem parte da Alpha Fechada. A jornada completa da história está em construção e o Online ainda não tem data pública.")}
   <div class="grid g2">
     <article class="card"><div class="thumb"><span class="tag">Modo principal</span><img loading="lazy" data-asset="__AX25__" alt="Batalha em tempo real do AnimeX Royal"></div>
       <div class="body"><h3>⚔ Batalha</h3><p>Batalha de cartas em tempo real: invoque com Mana Sakura, derrube as torres Princesa e a do Rei, suba na trilha de troféus e ganhe um baú a cada vitória.</p>
       <button class="link" onclick="go('como-jogar')">Como jogar →</button></div></article>
     <article class="card"><div class="thumb"><span class="tag">Campanha</span><img loading="lazy" data-asset="__AX0__" alt="Reino das Cerejeiras, palco do Modo História"></div>
-      <div class="body"><h3>📖 Modo História</h3><p>10 capítulos e 30 fases nas 10 primeiras arenas, ligando as ilhas, os personagens e a guerra contra Nocthar pelo Coração Sakura.</p>
+      <div class="body"><h3>📖 Modo História</h3><p>20 ilhas e 60 fases em construção nas 10 primeiras arenas, ligando as ilhas, os personagens e a guerra contra Nocthar pelo Coração Sakura.</p>
       <button class="link" onclick="go('historia')">Conhecer a história →</button></div></article>
     <article class="card"><div class="thumb"><span class="tag">Primeiros passos</span><img loading="lazy" data-asset="__AX20__" alt="Tutorial Academia, arena do tutorial"></div>
       <div class="body"><h3>🌸 Tutorial com a Ayumi</h3><p>Na primeira abertura, a Ayumi guia você pela Tutorial Academia: invocar cartas, usar a Mana Sakura e derrubar a primeira torre, passo a passo.</p>
       <button class="link" onclick="go('arenas')">Ver as arenas →</button></div></article>
-    <article class="card"><div class="thumb"><span class="tag">Em breve</span><img loading="lazy" data-asset="__AX78__" alt="Lobby oficial do AnimeX Royal"></div>
-      <div class="body"><span class="mode-tag">Em breve</span><h3>🌐 Online</h3><p>Batalhas online contra outros jogadores estão nos planos do reino. Ainda sem data — quando estiver pronto e testado, o aviso sai nas notícias.</p>
+    <article class="card"><div class="thumb"><span class="tag">Sem data pública</span><img loading="lazy" data-asset="__AX78__" alt="Lobby oficial do AnimeX Royal"></div>
+      <div class="body"><span class="mode-tag">Em preparação</span><h3>🌐 Online</h3><p>Batalhas online contra outros jogadores estão nos planos do reino. Ainda sem data — quando estiver pronto e testado, o aviso sai nas notícias.</p>
       <button class="link" onclick="go('noticias')">Acompanhar as notícias →</button></div></article>
   </div>
+</div></section>`};
+
+PAGES["lobby-mecanicas"]=function(){return `
+<section><div class="wrap">
+  ${secHead("Lobby e Mecânicas","O reino por <em>dentro</em>","O lobby coloca a arena atual no centro e as funções do jogo ao redor: batalha, coleção, loja, baús, passe, pets, equipamentos, perfil, história e configurações.")}
+  <div class="lobby-map">
+    <article class="card"><div class="body"><div class="icon">🃏</div><h3>Coleção e deck</h3><p>Veja suas cartas, monte o deck de 8 e ajuste a estratégia antes de entrar em batalha.</p></div></article>
+    <div class="lobby-center"><span class="tag" style="position:static">Centro do lobby</span><b>Arena atual</b><p>A arena em que você está fica em destaque no meio do lobby, com o botão de batalha como coração da tela.</p><button class="btn btn-gold" onclick="go('arenas')">Ver as 21 arenas</button></div>
+    <article class="card"><div class="body"><div class="icon">⚔</div><h3>Batalha</h3><p>Entre na arena, gaste Mana Sakura na hora certa e derrube Princesa antes de mirar no Rei dormente.</p></div></article>
+  </div>
+  <div class="grid g3">
+    ${[["🛒","Loja","6 espaços que renovam a cada 24 horas, com cartas e itens do reino conforme sua progressão."],
+       ["🎁","Baús e mochila","Toda vitória entrega baú e a mochila de baús pendentes não tem teto: animação e item sempre aparecem."],
+       ["🌸","Passe Sakura","Trilhas Grátis, Real e Real Premium. Recompensas finais serão anunciadas quando estiverem decididas de verdade."],
+       ["🐾","Pets","Companheiros com passiva e Essência de Pet, sem pesar a batalha com mais um corpo no campo."],
+       ["🛡","Equipamentos","6 espaços por personagem para montar conjuntos de vida, ataque, defesa e velocidade."],
+       ["👑","Perfil","Avatar, moldura e banner são coleções separadas para deixar o perfil com a sua cara."],
+       ["📖","História","A jornada da Sakura pelas ilhas, com decks pensados para cada oponente no desenho do Modo História."],
+       ["⚙","Configurações","Gráfico, partículas, áudio e opções para adaptar o jogo ao aparelho."],
+       ["🎬","Replay","Partidas gravadas e exportação de replay quando aplicável, para rever batalhas e criar vídeos."]].map(function(c){
+      return '<article class="card"><div class="body"><div class="icon" style="margin-bottom:14px">'+c[0]+'</div><h3>'+c[1]+'</h3><p>'+c[2]+'</p></div></article>'}).join("")}
+  </div>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+  ${secHead("Mecânicas","Como a batalha <em>funciona</em>","Regras simples de entender e difíceis de dominar: mana, posição, lane e tempo decidem a partida.")}
+  <div class="rows">
+    ${[["🌸","Mana Sakura e mão","A Mana Sakura carrega com o tempo e cada carta custa mana para entrar. Seu deck tem 8 cartas e a mão gira conforme você joga."],
+       ["👑","Princesa antes do Rei","Cada lado tem duas torres Princesa e a torre do Rei no centro. O Rei começa dormente e só vira alvo depois que uma Princesa cai."],
+       ["🧭","Movimentação livre e lane","As tropas andam livremente pelo campo, sem grade desenhada. Ponte pode, água não. Quem atravessa por uma lane segue aquela rota e não volta para defender a outra à toa."],
+       ["⏱","Mana em dobro","No minuto final, a Mana Sakura carrega em dobro para os dois lados. É a hora de virar o jogo — ou de perder tudo tentando."],
+       ["🏰","Construções no chão","Construções defensivas ficam apoiadas no chão da arena, com presença física no campo. O Canhão Sakura, por exemplo, tem base fixa e só o cano gira mirando."],
+       ["👻","Invocados livres","Clones, fantasmas, esqueletinhos e outros invocados são entidades livres: eles lutam, apanham e continuam existindo conforme a regra de cada carta."],
+       ["◆","Raridades e níveis","Comum, Rara, Épica, Lendária e Mítica têm tetos de nível próprios. Cópias e Ryōs de Ouro ajudam a melhorar cartas; Cristal é a moeda rara do reino."],
+       ["💗","Não é pay-to-win","O AnimeX Royal nasce para recompensar quem joga: muitas recompensas gratuitas e passe de batalha, sem vender vitória pronta. Detalhes finais de recompensa serão anunciados só quando estiverem fechados."]].map(function(r){
+      return '<article class="row"><div class="icon">'+r[0]+'</div><div><h3>'+r[1]+'</h3><p>'+r[2]+'</p></div></article>'}).join("")}
+  </div>
+  <div class="cta-band" style="margin-top:44px"><h2>Quer ver o reino lutando?</h2><p>Assista aos vídeos oficiais no YouTube e conheça as cartas que fazem essas mecânicas acontecerem.</p><div class="hero-ctas" style="justify-content:center"><button class="btn btn-gold" onclick="go('gameplay')">Ver vídeos</button><button class="btn btn-ghost" onclick="go('cartas')">Ver cartas</button></div></div>
 </div></section>`};
 
 PAGES.visual=function(){return `
@@ -744,7 +804,7 @@ PAGES.visual=function(){return `
     <article class="card"><div class="thumb"><span class="tag">Arenas</span><img loading="lazy" data-asset="__AX81__" alt="Molduras de arena oficiais" style="object-fit:contain;background:var(--panel)"></div>
       <div class="body"><h3>Molduras</h3><p>Molduras ligadas às arenas da trilha, para emoldurar o perfil com cada conquista.</p></div></article>
     <article class="card"><div class="thumb"><span class="tag">Trilha</span><img loading="lazy" data-asset="__AX24__" alt="Banners de arena oficiais" style="object-fit:contain;background:var(--panel)"></div>
-      <div class="body"><h3>Banners</h3><p>Banners desbloqueados ao avançar pelas arenas — incluindo o banner exclusivo do Baú Alpha.</p></div></article>
+      <div class="body"><h3>Banners</h3><p>Banners desbloqueados ao avançar pelas arenas — ligados aos marcos da jornada.</p></div></article>
   </div>
   <p style="text-align:center;color:var(--muted);max-width:680px;margin:30px auto 0">Avatar e moldura são prêmios <b>separados</b> no Passe Sakura — nunca um item só. Toque nas artes da Galeria para ampliar.</p>
   <div style="text-align:center;margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
@@ -755,14 +815,15 @@ PAGES.visual=function(){return `
 
 PAGES.cartas=function(){return `
 <section><div class="wrap">
-  ${secHead("Personagens e cartas","As <em>40 cartas</em> oficiais","35 personagens e 5 poderes. A raridade é identificada pela cor da moldura; toque numa carta para ver os detalhes.")}
-  <input class="search" id="card-search" type="search" placeholder="Buscar carta pelo nome…" aria-label="Buscar carta">
+  ${secHead("Personagens e cartas","Catálogo atual: <em>55 cartas</em>","39 de personagem, tropa ou construção + 10 poderes + 6 GOD bloqueadas fora da Alpha. Abaixo estão os destaques seguros do reino e os poderes atuais; artes novas entram conforme o catálogo visual é atualizado, sem fingir arte oficial onde ela ainda não está no site.")}
+  <input class="search" id="card-search" type="search" placeholder="Buscar destaque, poder ou deus…" aria-label="Buscar carta">
   <div class="filters" id="card-filters">
-    <button data-f="todos" class="on">Todas (40)</button>
-    <button data-f="personagem">Personagens (35)</button>
-    <button data-f="poder">Poderes (5)</button>
+    <button data-f="todos" class="on">Destaques e poderes</button>
+    <button data-f="destaque">Destaques</button>
+    <button data-f="poder">Poderes atuais (10)</button>
+    <button data-f="god">GOD bloqueadas (6)</button>
   </div>
-  <div class="cards-grid" id="all-cards"></div>
+  <div class="text-cards" id="all-cards"></div>
   <p class="empty" id="cards-empty">Nenhuma carta com esse nome no reino.</p>
 </div></section>
 <section style="padding-top:0"><div class="wrap">
@@ -771,24 +832,26 @@ PAGES.cartas=function(){return `
     ${[["Comum","14","#9a8ab5"],["Rara","12","#38bdf8"],["Épica","10","#a855f7"],["Lendária","8","#e8c15a"],["Mítica","6","#f472b6"]].map(function(r){
       return '<div class="rarity"><div class="gem" style="background:'+r[2]+'"></div><h3>'+r[0]+'</h3><b>Nv. '+r[1]+'</b><span>Nível máximo</span></div>'}).join("")}
   </div>
-  <article class="card hero-card" style="max-width:760px;margin:34px auto 0"><img loading="lazy" data-asset="__AX29__" alt="Carta oficial da Ayumi">
-    <div class="body"><h3>Ayumi, a protagonista</h3><p>Assassina de cabelos pretos e olhos vermelhos. Sua habilidade de destaque é o <b>Golpe Sombrio</b> — e é ela quem guia o tutorial de quem chega ao reino.</p>
-    <button class="link" onclick="go('modos')">Ver o tutorial e os modos →</button></div></article>
+  <div class="grid g3" style="margin-top:34px">
+    <article class="card hero-card"><img loading="lazy" data-asset="__AX64__" alt="Carta oficial da Sakura"><div class="body"><h3>Sakura, acima de todos</h3><p>A protagonista nascida de uma pétala viva de Sylvaris. A jornada pelas ilhas gira ao redor dela.</p><button class="link" onclick="go('historia')">Conhecer a história →</button></div></article>
+    <article class="card hero-card"><img loading="lazy" data-asset="__AX29__" alt="Carta oficial da Ayumi"><div class="body"><h3>Ayumi, a amiga que não recua</h3><p>Assassina do Golpe Sombrio e guia de quem chega ao reino. Ao lado da Sakura, ela atravessa o arquipélago.</p><button class="link" onclick="go('modos')">Ver modos →</button></div></article>
+    <article class="card"><div class="body"><div class="icon">☠</div><h3>Rin, a herdeira aprisionada</h3><p>Mítica de veneno e Mana Sakura, presa por Nocthar na última ilha. Libertá-la é uma das grandes metas da história — sem spoiler do desfecho aqui.</p><button class="link" onclick="go('arenas')">Ver a Arena 20 →</button></div></article>
+  </div>
 </div></section>
 <section style="padding-top:0"><div class="wrap">
-  ${secHead("Bloqueadas · Em breve","Cartas <em>GOD</em>","Seis deuses em forma ancestral, ainda bloqueados na Alpha 0.1.0 — as artes já existem, as habilidades serão reveladas quando forem liberados.")}
+  ${secHead("Bloqueadas fora da Alpha","Cartas <em>GOD</em>","Seis deuses da história, ainda bloqueados. Eles fazem parte do passado do arquipélago, mas não entram como cartas jogáveis nesta fase.")}
   <div class="cards-grid" id="god-cards" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr))"></div>
 </div></section>`};
 
 PAGES.arenas=function(){return `
 <section><div class="wrap">
-  ${secHead("Arenas","21 arenas na <em>trilha dos troféus</em>","Tutorial Academia e Arenas 1 a 20. Vitória vale +30 troféus, empate +8 e derrota −12. Suba de arena para desbloquear cartas novas nos baús — cartas de arenas ainda não alcançadas ficam com cadeado.")}
+  ${secHead("Arenas","21 arenas na <em>trilha dos troféus</em>","Tutorial Academia e Arenas 1 a 20. Vitória vale +30 troféus, empate +8 e derrota −12. Suba de arena, avance na jornada da Sakura e descubra como cada ilha muda a guerra contra Nocthar.")}
   <div class="arenas-grid" id="arenas-grid"></div>
 </div></section>
 <section style="padding-top:0"><div class="wrap">
   ${secHead("O arquipélago","Tutorial e Arenas <em>1 a 20</em>","A arte de batalha real de cada arena, temática nas bordas e centro jogável limpo. Toque para ampliar.")}
   <div class="mini-grid" id="arenas-all"></div>
-  <p style="text-align:center;color:var(--dim);margin-top:26px">Da Arena 11 em diante, a trilha segue até o <b style="color:var(--gold)">Cristal Negro</b>, a Arena 20 — a última do reino.</p>
+  <p style="text-align:center;color:var(--dim);margin-top:26px">Da Arena 11 em diante, a jornada escurece até o <b style="color:var(--gold)">Cristal Negro</b>, a Arena 20 — onde Rin está aprisionada e a batalha final se aproxima.</p>
 </div></section>`};
 
 PAGES.equipamentos=function(){return `
@@ -824,20 +887,20 @@ PAGES.progressao=function(){return `
 <section><div class="wrap">
   ${secHead("Progressão e recompensas","Do primeiro baú ao <em>topo da trilha</em>","Tudo no AnimeX Royal evolui junto: cartas, arenas, equipamentos, pets e o próprio jogador.")}
   <div class="bars" id="bars" style="margin-bottom:44px">
-    ${[["Batalha em tempo real","Mana Sakura",92],["Coleção de cartas","40 cartas",84],
+    ${[["Batalha em tempo real","Mana Sakura",92],["Coleção de cartas","55 cartas",84],
        ["Arenas e troféus","21 arenas",88],["Equipamentos","6 espaços",76],
-       ["Modo História","30 fases",80],["Passe Sakura","3 trilhas",70]].map(function(b){
+       ["Modo História","20 ilhas em construção",80],["Passe Sakura","3 trilhas",70]].map(function(b){
       return '<div class="bar-row"><div class="lbl"><span>'+b[0]+'</span><b>'+b[1]+'</b></div><div class="bar"><i data-w="'+b[2]+'"></i></div></div>'}).join("")}
   </div>
   <div class="rows">
     ${[["🃏","Evolução das cartas","Cópias repetidas enchem a barra da carta e liberam o botão Melhorar. O teto de nível depende da raridade: comum até 14, rara até 12, épica até 10, lendária até 8 e mítica até 6."],
        ["🏆","Troféus e arenas","Vitória +30, empate +8, derrota −12. Cada arena nova desbloqueia cartas novas nos baús e na loja, banners e molduras próprias."],
        ["🎁","Baús","Comum, Raro, Épico, Lendário e Especial — abertos clicando no próprio baú — mais o Baú Diário a cada 24h e o Baú Alpha dos testadores. Baús maiores trazem cartas e equipamentos de raridade maior."],
-       ["🪙","Ryōs de Ouro e Cristal","Ryōs movem a economia do dia a dia; o Cristal rosa compra o que é raro — inclusive cartas lendárias e míticas na loja, nas arenas acima."],
-       ["🐾","Pets e Essência de Pet","Pets lutam ao lado do Rei no campo e no lobby. A Essência de Pet vem nos baús e no Passe Sakura para fazê-los crescer."],
-       ["🛒","Loja","Seis espaços de cartas que renovam a cada 24h, mais pacotes Safira, Quartzo e Ametista com itens fixos e limite semanal."],
-       ["🌸","Passe Sakura","Trilhas Grátis (30 espaços), Passe Real (50) e Passe Real Premium (80), com pet exclusivo Hanami, equipamentos únicos, avatar, moldura, título e banner."],
-       ["📖","Modo História","30 fases em 10 capítulos: a campanha que liga as ilhas, os heróis e a guerra contra Nocthar."],
+       ["🪙","Ryōs de Ouro e Cristal","Ryōs movem a economia do dia a dia; o Cristal é a moeda rara do reino. Detalhes finais de recompensa e venda serão anunciados só quando estiverem decididos."],
+       ["🐾","Pets e Essência de Pet","Pets acompanham o Rei com passiva e Essência de Pet, sem virar mais um corpo pesando a batalha."],
+       ["🛒","Loja","Seis espaços que renovam a cada 24h. Qualquer pacote ou venda futura só entra quando estiver decidido e anunciado de verdade."],
+       ["🌸","Passe Sakura","Trilhas Grátis, Passe Real e Passe Real Premium. As recompensas finais ainda serão fechadas e anunciadas sem promessa vazia."],
+       ["📖","Modo História","Desenho de 20 ilhas e 60 fases em construção: a campanha que liga deuses, heróis e a guerra contra Nocthar."],
        ["🖼","Avatares, molduras e banners","Três coleções separadas de visual do perfil: avatar, moldura de arena e banner da trilha."]].map(function(r){
       return '<article class="row"><div class="icon">'+r[0]+'</div><div><h3>'+r[1]+'</h3><p>'+r[2]+'</p></div></article>'}).join("")}
   </div>
@@ -859,9 +922,9 @@ PAGES.noticias=function(){return `
       return '<article class="row"><div class="date">'+n[0]+'</div><div><h3>'+n[1]+'</h3><p>'+n[2]+'</p></div></article>'}).join("")}
   </div>
   <div class="cta-band" style="margin-top:44px">
-    <h2>Versão atual: Alpha Fechada V.0.1.0</h2>
-    <p>A antiga 0.0.2 foi a alpha aberta; a 0.1.0 é a alpha fechada, com lobby com identidade própria, Passe Sakura, Baú Alpha e batalha otimizada.</p>
-    <button class="btn btn-gold" onclick="downloadMsg()">⬇ Download em breve</button>
+    <h2>Alpha Fechada em desenvolvimento</h2>
+    <p>O jogo segue em Alpha Fechada e desenvolvimento: catálogo atual de 55 cartas, 21 arenas, história reorganizada, lobby, mecânicas e vídeos oficiais no YouTube. Sem data pública fechada para as próximas etapas.</p>
+    <button class="btn btn-gold" onclick="downloadMsg()">🧪 Acesso à Alpha</button>
   </div>
 </div></section>`};
 
@@ -873,10 +936,10 @@ PAGES.comunidade=function(){return `
       <h3>Grupo oficial no WhatsApp</h3><p>O ponto de encontro dos testadores: avisos, testes e conversa sobre o jogo.</p>
       <button class="link" onclick="communityMsg('WhatsApp')">Entrar no grupo →</button></div></article>
     <article class="card"><div class="body"><div class="icon" style="margin-bottom:14px">▶</div>
-      <h3>Vídeos e trailers</h3><p>Trailer cinematográfico e gameplay oficial já estão na aba Gameplay deste site.</p>
+      <h3>Vídeos e trailers</h3><p>Clipe oficial e Shorts estão no canal AnimeX Royal Oficial (@animexroyalofc) e na aba Gameplay deste site.</p>
       <button class="link" onclick="go('gameplay')">Assistir →</button></div></article>
     <article class="card"><div class="body"><div class="icon" style="margin-bottom:14px">🧪</div>
-      <h3>Testes da Alpha</h3><p>A Alpha Fechada 0.1.0 é restrita aos participantes autorizados. Novas vagas serão anunciadas nas notícias.</p>
+      <h3>Testes da Alpha</h3><p>A Alpha Fechada é restrita aos participantes autorizados. O registro de interesse está aberto desde 19/12/2026, sem garantia de entrada para todos.</p>
       <button class="link" onclick="go('noticias')">Ver avisos →</button></div></article>
   </div>
 </div></section>
@@ -884,18 +947,17 @@ PAGES.comunidade=function(){return `
   <div class="two-col">
     <img class="frame" data-asset="__AX84__" alt="Pets oficiais do AnimeX Royal">
     <div><h2>Feito com a <em>comunidade</em></h2>
-    <p>Cada correção da Alpha nasceu de um teste real: o dobro de Mana no minuto final, a batalha mais leve,
-    o lobby respondendo rápido. Quem testa a 0.1.0 carrega o selo no fone Ultra do Baú Alpha.</p>
+    <p>Cada correção da Alpha nasce de teste real em aparelho de verdade: mecânicas, cartas, arenas e história evoluem com o retorno de quem joga.</p>
     <ul class="checks">
-      <li>Boas-vindas e Baú Alpha para quem testa a Alpha Fechada</li>
-      <li>Banner exclusivo dos três heróis dentro do Baú Alpha</li>
+      <li>Registro de interesse aberto para quem quer testar</li>
+      <li>Retorno de testadores virando correção e balanceamento</li>
       <li>Feedback direto com o criador, KRAZION.DJ</li>
     </ul></div>
   </div>
 </div></section>`};
 function communityMsg(canal){
   openOverlay('<div class="modal"><button class="x" aria-label="Fechar">✕</button>'+
-  '<img class="logo" data-asset="__AX79__" alt="AnimeX Royal"><h3>Comunidade em breve</h3>'+
+  '<img class="logo" data-asset="__AX79__" alt="AnimeX Royal"><h3>Comunidade oficial</h3>'+
   '<p>O link oficial do grupo de '+esc(canal)+' será divulgado aqui assim que for aberto ao público. '+
   'Por enquanto, a Alpha Fechada segue com os testadores autorizados.</p>'+
   '<button class="btn btn-gold" onclick="go(\'noticias\');closeOverlay()">Acompanhar notícias</button></div>');
@@ -905,43 +967,48 @@ PAGES.download=function(){return `
 <section><div class="wrap">
   <div class="cta-band" style="padding:64px 30px">
     <img data-asset="__AX79__" alt="AnimeX Royal" style="width:min(380px,84vw);margin:0 auto 20px">
-    <div class="seal"><small>AnimeX Royal</small><b>ALPHA FECHADA</b><span>V.0.1.0</span></div>
-    <h2>Download em breve</h2>
-    <p>O ANIMEX ROYAL está atualmente em sua fase ALPHA FECHADA. O acesso ao jogo será disponibilizado
-    futuramente. Fique atento às próximas atualizações!</p>
-    <button class="btn btn-gold" onclick="downloadMsg()">⬇ Download em breve</button>
+    <div class="seal"><small>AnimeX Royal</small><b>ALPHA FECHADA</b><span>Em desenvolvimento</span></div>
+    <h2>Acesso à Alpha Fechada</h2>
+    <p>O AnimeX Royal está em Alpha Fechada e desenvolvimento. Não há download público nem data pública fechada anunciada. O caminho oficial agora é o registro de interesse para testers.</p>
+    <button class="btn btn-gold" onclick="downloadMsg()">🧪 Acesso à Alpha</button>
   </div>
 </div></section>
 <section style="padding-top:0"><div class="wrap">
   <div class="grid g3">
-    ${[["🌐","Direto no navegador","Jogo em HTML5: quando abrir, é só entrar pelo link oficial e jogar — sem instalação."],
+    ${[["🌐","Direto no navegador","Jogo em HTML5 pensado para navegador. Link público de jogar só será divulgado quando existir de verdade."],
        ["📱","Celular e computador","Experiência planejada para mobile, otimizada para rodar lisa em aparelhos intermediários."],
-       ["🔒","Alpha Fechada 0.1.0","Acesso temporariamente restrito aos participantes autorizados dos testes. Não é o lançamento público."]].map(function(c){
+       ["🔒","Alpha Fechada","Acesso restrito aos participantes autorizados dos testes. Não é o lançamento público."]].map(function(c){
       return '<article class="card"><div class="body"><div class="icon" style="margin-bottom:14px">'+c[0]+'</div><h3>'+c[1]+'</h3><p>'+c[2]+'</p></div></article>'}).join("")}
   </div>
-  <p style="text-align:center;color:var(--dim);margin-top:30px">Estrutura preparada para o link oficial de jogar pelo navegador e, futuramente, a versão Android.</p>
+  <p style="text-align:center;color:var(--dim);margin-top:30px">Qualquer link público, download ou versão Android será anunciado nas notícias quando estiver pronto e testado.</p>
 </div></section>`};
 
 
 PAGES.historia=function(){return `
 <section><div class="wrap">
-  ${secHead("História","O Arquipélago das <em>Sakuras</em>","30 fases em 10 capítulos ligando as ilhas, os personagens e a guerra contra Nocthar.")}
+  ${secHead("História","O Arquipélago das <em>Sakuras</em>","Uma jornada de 20 ilhas em construção: deuses antigos, uma pétala viva, amigos que não recuam e um sexto deus esperando a mana apagar. Sem spoiler do desfecho.")}
   <div class="two-col">
     <img class="frame" data-asset="__AX25__" alt="Batalha oficial do AnimeX Royal">
-    <div><h2>Proteja o <em>Coração Sakura</em></h2>
-    <p>Nas ilhas flutuantes do Arquipélago, o Coração Sakura é a fonte da Mana que move o reino.
-    O demônio <b>Nocthar</b> quer tomá-lo — e nem todos os heróis lutam do mesmo lado: alguns trabalham para ele.</p>
-    <p>A Ayumi, assassina de cabelos pretos e olhos vermelhos, é a protagonista dessa guerra,
-    com o Golpe Sombrio como habilidade de destaque.</p>
-    <ul class="checks">
-      <li>30 fases de história nas 10 primeiras arenas</li>
-      <li>Biografia de cada personagem no detalhe da carta, dentro do jogo</li>
-      <li>Seis deuses ancestrais observam a guerra — as cartas GOD, em breve</li>
-    </ul>
-    <div style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap">
-      <button class="btn btn-ghost" onclick="go('cartas')">Conhecer os personagens</button>
-      <button class="btn btn-ghost" onclick="go('arenas')">Ver as arenas</button>
-    </div></div>
+    <div><h2>Quando os deuses <em>sumiram</em></h2>
+    <p>Antes das ilhas, <b>Sylvaris</b>, a deusa árvore, plantou a primeira semente no céu. Dela nasceram as raízes que seguram o arquipélago e o <b>Coração Sakura</b>, fonte da Mana Sakura. Ignivar, Nerith, Ventara e Aurelion protegeram o mundo ao lado dela.</p>
+    <p>Mas havia um sexto deus: <b>Nocthar</b>, guardião da noite e dos sonhos. Ignorado pelos mortais e consumido pela inveja, ele tentou roubar o Coração e foi banido para o Abismo. Os deuses gastaram quase todo o poder no selo e sumiram da vida dos mortais: Sylvaris adormeceu como árvore gigante e os outros sustentam o mundo de longe.</p>
+    <p>Antes de adormecer, Sylvaris soltou uma <b>pétala viva</b>. Ela virou <b>Sakura</b>, a protagonista acima de todos, sem memória da deusa e sonhando com raízes chamando seu nome.</p></div>
+  </div>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+  <div class="grid g3">
+    ${[["🌸","Sakura avança ilha por ilha","Com Ayumi e Akira, Sakura atravessa Cerejeiras, Floresta Mística, Vulcão, Cidade Cyberpunk, Templo Celestial e além, salvando pessoas e seguindo o rastro da mana que está apagando."],
+       ["🗡","Ayumi e Akira ao lado dela","Ayumi é a amiga que não recua; Akira é o espadachim teimoso que prova que nome não é destino. Kai, Gabriel e outros aliados entram na jornada conforme as ilhas pedem ajuda."],
+       ["🌑","O meio da história escurece","No Reino Sombrio, Kira e Reina — filhas de Nocthar criadas separadas como armas — defendem a ilha do pai. É ali que a Sakura Sombria aparece e o preço da jornada fica claro."],
+       ["☠","Rin, a herdeira aprisionada","Perto do fim do arquipélago, Sakura descobre Rin: herdeira da Mana Sakura presa por Nocthar na Arena 20, gerando mana que ele drena. Libertá-la vira uma das grandes metas da jornada."],
+       ["🐉","Aliados improváveis","Dragão Sakura, Canhão Sakura, Exército Sombrio, Kaiser e suas sombras: nem todo aliado parece herói, e nem toda sombra pertence a Nocthar."],
+       ["👑","A batalha final se aproxima","Na última ilha, o selo está fraco e Nocthar espera. Quem vence, quem cai e o que acontece com o Coração Sakura ainda é segredo — a história pública para antes do desfecho."]].map(function(c){
+      return '<article class="card"><div class="body"><div class="icon" style="margin-bottom:14px">'+c[0]+'</div><h3>'+c[1]+'</h3><p>'+c[2]+'</p></div></article>'}).join("")}
+  </div>
+  <div class="cta-band" style="margin-top:44px">
+    <h2>Modo História em construção</h2>
+    <p>O desenho da jornada completa é de <b>20 ilhas e 60 fases</b>, com decks pensados para cada oponente e chefes defendendo o próprio campo. A jornada completa ainda está em construção — aqui no site, a história é contada com suspense e sem entregar o final.</p>
+    <div class="hero-ctas" style="justify-content:center"><button class="btn btn-gold" onclick="go('arenas')">Ver as 20 ilhas</button><button class="btn btn-ghost" onclick="go('cartas')">Conhecer os destaques</button></div>
   </div>
 </div></section>`};
 
@@ -956,7 +1023,7 @@ PAGES.baus=function(){return `
     <ul class="checks">
       <li>Baús Comum, Raro, Épico, Lendário e Especial</li>
       <li>Baú Diário a cada 24h, com carta conforme o nível de troféus</li>
-      <li>Baú Alpha dos testadores, com banner exclusivo e o fone Ultra</li>
+      <li>Baú Alpha dos testadores, como marco de quem participou dos testes</li>
       <li>Equipamentos normais vêm nos baús — chance maior nos de raridade maior</li>
     </ul></div>
   </div>
@@ -964,7 +1031,7 @@ PAGES.baus=function(){return `
 <section style="padding-top:0"><div class="wrap">
   <div class="grid g3">
     ${[["🎁","Baú Diário","O sexto baú do lobby: abre uma vez a cada 24h e entrega carta com raridade conforme seus troféus."],
-       ["👑","Baú Alpha","Quem testa a Alpha Fechada recebe carta, Ryōs, Cristal, banner exclusivo e o fone Ultra de raridade única."],
+       ["👑","Baú Alpha","Quem testa a Alpha Fechada carrega o marco dos primeiros guardiões do reino."],
        ["⚔","Baú da vitória","Além do prêmio da trilha, toda vitória entrega um baú. Venceu, ganhou."]].map(function(c){
       return '<article class="card"><div class="body"><div class="icon" style="margin-bottom:14px">'+c[0]+'</div><h3>'+c[1]+'</h3><p>'+c[2]+'</p></div></article>'}).join("")}
   </div>
@@ -976,12 +1043,11 @@ PAGES.passe=function(){return `
   <div class="two-col">
     <img class="frame" data-asset="__AX83__" alt="Prêmios do Passe Sakura" style="object-fit:contain;background:var(--panel)">
     <div><h2>Grátis, Real e <em>Real Premium</em></h2>
-    <p>As trilhas trazem cartas, Ryōs de Ouro, Cristal, Essência de Pet, equipamentos exclusivos,
-    moldura, avatar, título e banner — com o pet exclusivo Hanami.</p>
+    <p>As trilhas existem para recompensar quem joga ao longo da temporada. O AnimeX Royal não é pay-to-win: muitas recompensas gratuitas e passe, com detalhes finais anunciados só quando estiverem decididos.</p>
     <ul class="checks">
-      <li>Trilha Grátis — 30 espaços de recompensa</li>
-      <li>Passe Real — 50 espaços</li>
-      <li>Passe Real Premium — 80 espaços</li>
+      <li>Trilha Grátis para quem joga sem pagar</li>
+      <li>Passe Real e Real Premium como trilhas adicionais</li>
+      <li>Recompensas finais ainda em definição</li>
       <li>Avatar e moldura sempre separados, como prêmios próprios</li>
     </ul></div>
   </div>
@@ -989,16 +1055,15 @@ PAGES.passe=function(){return `
 
 PAGES.pets=function(){return `
 <section><div class="wrap">
-  ${secHead("Pets","Companheiros do <em>Rei</em>","Pets lutam ao lado do Rei no campo de batalha e aparecem com ele no lobby.")}
+  ${secHead("Pets","Companheiros do <em>Rei</em>","Pets acompanham o Rei com passiva própria, pensados para não pesar a batalha.")}
   <div class="two-col">
     <img class="frame" data-asset="__AX84__" alt="Pets oficiais do AnimeX Royal">
     <div><h2>Ao lado do Rei, <em>sempre</em></h2>
-    <p>Cada pet acompanha o Rei em 3D, no lobby e na batalha. A <b>Essência de Pet</b> vem nos baús
-    e no Passe Sakura para fazê-los crescer.</p>
+    <p>Cada pet acompanha o Rei como companheiro e passiva. A <b>Essência de Pet</b> ajuda os pets a crescerem conforme o sistema evolui.</p>
     <ul class="checks">
-      <li>Pet em 3D ao lado do Rei, no lobby e no campo</li>
+      <li>Passiva de pet sem virar mais um corpo pesando o campo</li>
       <li>Essência de Pet nos baús e no Passe Sakura</li>
-      <li>Pet exclusivo Hanami nas trilhas do passe</li>
+      <li>Pet exclusivo do passe quando as recompensas finais forem anunciadas</li>
     </ul>
     <div style="margin-top:22px"><button class="btn btn-ghost" onclick="go('passe')">Ver o Passe Sakura</button></div></div>
   </div>
@@ -1006,15 +1071,14 @@ PAGES.pets=function(){return `
 
 PAGES.loja=function(){return `
 <section><div class="wrap">
-  ${secHead("Loja","O mercado do <em>reino</em>","Seis espaços de cartas que renovam a cada 24h, mais os pacotes oficiais com itens fixos.")}
+  ${secHead("Loja","O mercado do <em>reino</em>","Seis espaços que renovam a cada 24h, ligados à sua progressão nas arenas.")}
   <div class="two-col">
-    <img class="frame" data-asset="__AX82__" alt="Pacotes oficiais da loja" style="object-fit:contain;background:var(--panel)">
-    <div><h2>Cartas, pacotes e <em>moedas</em></h2>
-    <p>Ryōs de Ouro movem a economia do dia a dia; o Cristal rosa compra o que é raro — inclusive
-    cartas lendárias e míticas na loja, nas arenas acima.</p>
+    <img class="frame" data-asset="__AX82__" alt="Loja do AnimeX Royal" style="object-fit:contain;background:var(--panel)">
+    <div><h2>Cartas, itens e <em>moedas</em></h2>
+    <p>Ryōs de Ouro movem a economia do dia a dia; Cristal é a moeda rara do reino. Venda e recompensas finais ainda serão decididas e anunciadas com calma.</p>
     <ul class="checks">
       <li>6 espaços de cartas, renovando a cada 24h</li>
-      <li>Pacotes Safira, Quartzo e Ametista, com itens fixos e limite semanal</li>
+      <li>Sem pacote ou preço anunciado antes da decisão final</li>
       <li>Cartas de arenas ainda não alcançadas ficam com cadeado</li>
     </ul></div>
   </div>
@@ -1035,11 +1099,10 @@ PAGES.galeria=function(){return `
 
 PAGES.bastidores=function(){return `
 <section><div class="wrap">
-  ${secHead("Em desenvolvimento","Ayumi ganhando <em>vida em 3D</em>","Direto dos bastidores do reino: a nova arte chibi da assassina, o modelo 3D nascendo e o vídeo dela girando com a textura aplicada.")}
+  ${secHead("Em desenvolvimento","Ayumi ganhando <em>vida em 3D</em>","Direto dos bastidores do reino: arte chibi, personagens ganhando vida e vídeos oficiais no YouTube.")}
   <div class="dev-wrap">
-    <div class="dev-video">
-      <video controls playsinline preload="none" data-poster="__AX88__" data-asset="__AX92__" aria-label="Vídeo do modelo 3D da Ayumi girando, em desenvolvimento"></video>
-      <div class="dev-badge"><b>Em desenvolvimento</b><span>Alpha Fechada · V.0.1.0</span></div>
+    <div class="dev-video">${ytCard("Inrmkcqmq2c","Sakura em destaque no YouTube","Shorts oficial da Sakura protagonista com sprites reais da personagem, direto do canal @animexroyalofc.","Shorts · Sakura",true)}
+      <div class="dev-badge"><b>Em desenvolvimento</b><span>Alpha Fechada · sem data pública fechada</span></div>
     </div>
     <div class="dev-grid">
       <figure onclick="lightbox(ASSETS['__AX22__'],'Ayumi chibi — arte oficial')">
@@ -1052,10 +1115,10 @@ PAGES.bastidores=function(){return `
       </figure>
       <div class="dev-status">
         <h3>O reino continua crescendo</h3>
-        <p>Enquanto a Alpha Fechada é testada, a próxima versão já está em desenvolvimento nos bastidores.</p>
-        <div class="version-line"><span class="dot"></span><div><b>Agora: Alpha Fechada V.0.1.0</b><span>Em teste com os participantes autorizados</span></div></div>
-        <div class="version-line soon"><span class="dot"></span><div><b>Em breve: Versão Beta</b><span>Em desenvolvimento — fique atento às notícias</span></div></div>
-        <div class="chips"><span class="chip">Em desenvolvimento</span><span class="chip">Beta em breve</span></div>
+        <p>Enquanto a Alpha Fechada é testada, cartas, história, arenas e sistemas continuam evoluindo nos bastidores.</p>
+        <div class="version-line"><span class="dot"></span><div><b>Agora: Alpha Fechada em desenvolvimento</b><span>Em teste com os participantes autorizados</span></div></div>
+        <div class="version-line soon"><span class="dot"></span><div><b>Próximas etapas</b><span>Sem data pública fechada — avisos saem nas notícias</span></div></div>
+        <div class="chips"><span class="chip">Em desenvolvimento</span><span class="chip">Sem data pública fechada</span></div>
       </div>
     </div>
   </div>
@@ -1068,7 +1131,7 @@ PAGES.equipe=function(){return `
     ${[["✦","1. Conceito","História, ilhas, deuses e o demônio Nocthar dão identidade ao universo."],
        ["🎨","2. Arte","Cartas, arenas, baús e equipamentos desenhados no padrão oficial do jogo."],
        ["⚔","3. Construção","Batalha, lobby, coleção, loja e passe programados em HTML5."],
-       ["🧪","4. Teste Alpha","Amigos testadores jogam a 0.1.0 e apontam erros e desequilíbrios."],
+       ["🧪","4. Teste Alpha","Testadores jogam a Alpha Fechada e apontam erros e desequilíbrios."],
        ["👑","5. Evolução","Correções, balanceamento e novos sistemas a cada versão."]].map(function(s){
       return '<div class="step"><div class="icon">'+s[0]+'</div><h3>'+s[1]+'</h3><p>'+s[2]+'</p></div>'}).join("")}
   </div>
@@ -1080,10 +1143,10 @@ PAGES.equipe=function(){return `
       <p>Sem o criador, o jogo não existiria: cada carta, arena e sistema nasceu de uma decisão dele. A IA é a ferramenta — o reino é de quem sonhou com ele.</p>
       <div class="who"><div class="icon">👑</div><div><b>KRAZION.DJ</b><span>Criador do AnimeX Royal</span></div></div></article>
     <article class="card quote"><div class="mark">“</div>
-      <p>A Alpha Fechada 0.1.0 está nas mãos dos amigos testadores, jogando em aparelhos reais e caçando cada erro antes do lançamento.</p>
+      <p>A Alpha Fechada está nas mãos de testadores em aparelhos reais, caçando erros e ajudando o reino a crescer antes de qualquer lançamento público.</p>
       <div class="who"><div class="icon">⚔</div><div><b>Testadores da Alpha</b><span>Comunidade oficial</span></div></div></article>
     <article class="card quote"><div class="mark">“</div>
-      <p>Desempenho é régua: tem que rodar liso, estilo os grandes jogos de batalha de cartas, mesmo com muita tropa em campo.</p>
+      <p>Identidade e clareza são régua: cada carta, arena e sistema precisa parecer AnimeX Royal e ser entendido por quem joga no celular.</p>
       <div class="who"><div class="icon">🌸</div><div><b>Equipe de desenvolvimento</b><span>IA + criador</span></div></div></article>
   </div>
 </div></section>`};
@@ -1093,40 +1156,34 @@ PAGES.registro=function(){return `
   ${secHead("Alpha Fechada","Registro de <em>interesse</em>","A lista de quem quer participar dos testes da Alpha Fechada do AnimeX Royal.")}
   <div class="duo" style="max-width:920px;margin:0 auto 26px">
     <article class="card hero-card"><img loading="lazy" data-asset="__AX29__" alt="Carta oficial da Ayumi">
-      <div class="body"><h3>Ayumi</h3><p>A assassina protagonista do reino.</p></div></article>
+      <div class="body"><h3>Ayumi</h3><p>A amiga que não recua, ao lado da Sakura.</p></div></article>
     <article class="card hero-card"><img loading="lazy" data-asset="__AX64__" alt="Carta oficial da Sakura">
-      <div class="body"><h3>Sakura</h3><p>A maga guardiã das cerejeiras.</p></div></article>
+      <div class="body"><h3>Sakura</h3><p>A protagonista acima de todos, pétala viva de Sylvaris.</p></div></article>
   </div>
   <div class="cta-band">
-    <div class="seal"><small>AnimeX Royal</small><b>ALPHA FECHADA</b><span>Registro aberto 19/12/2026 · Alpha: data a anunciar</span></div>
+    <div class="seal"><small>AnimeX Royal</small><b>ALPHA FECHADA</b><span>Registro aberto 19/12/2026 · Alpha: sem data pública fechada</span></div>
     <h2>ABERTO REGISTROS — Registro aberto 19/12/2026</h2>
-    <p>Em <b>19/12/2026</b> abriu o registro de interesse para testers da Alpha Fechada (data a anunciar): a lista de quem quer
+    <p>Em <b>19/12/2026</b> abriu o registro de interesse para testers da Alpha Fechada (sem data pública fechada): a lista de quem quer
     participar dos testes. Não é conta nem login no jogo.</p>
     <div class="registro-cta" style="display:flex;justify-content:center">
       <a class="btn btn-registro" href="registro-alpha-fechada.html">
         <span>🌸 ABERTO REGISTROS — Registro aberto 19/12/2026</span>
-        <small>Alpha Fechada: data a anunciar · Registro de interesse para testers</small>
+        <small>Alpha Fechada sem data pública fechada · Registro de interesse para testers</small>
       </a>
     </div>
-    <p style="font-size:13.5px;margin-bottom:0">Registro aberto 19/12/2026 · Alpha Fechada: data a anunciar.</p>
+    <p style="font-size:13.5px;margin-bottom:0">Registro aberto 19/12/2026 · Alpha Fechada sem data pública fechada.</p>
   </div>
 </div></section>
 <section style="padding-top:0"><div class="wrap">
-  ${secHead("Assista","Trailer da <em>Alpha Fechada</em>","Veja o reino em ação antes de se registrar — o registro de interesse abriu em 19/12/2026 — Alpha Fechada: data a anunciar.")}
-  <article class="card video-card home-video">
-    <video controls playsinline preload="none" data-poster="__AX86__" data-asset="__AX87__" aria-label="Trailer da Alpha Fechada do AnimeX Royal — registro aberto em 19/12/2026"></video>
-    <div class="body">
-      <div><h3>Trailer da Alpha Fechada</h3>
-      <p>Ayumi, Sakura e Kenji lideram o reino em 45 segundos. Toque para assistir com som.</p>
-      <div class="chips"><span class="chip">45 segundos</span><span class="chip">Registro aberto 19/12/2026</span></div></div>
-      <a class="btn btn-gold" href="registro-alpha-fechada.html">🌸 ABERTO REGISTROS — 19/12/2026</a>
-    </div>
-  </article>
-</div></section>
+  ${secHead("Assista","Clipe oficial no <em>YouTube</em>","Veja o reino em ação antes de se registrar. O vídeo só carrega depois do clique, direto do canal AnimeX Royal Oficial (@animexroyalofc).")}
+  <div class="home-video">${ytCard("NXeajyWi6_E","Clipe oficial do AnimeX Royal","Música e identidade do reino no YouTube. O registro de interesse continua aberto desde <b>19/12/2026</b> — Alpha Fechada sem data pública fechada.","Clipe oficial · YouTube",false)}</div>
+  <div style="text-align:center;margin-top:22px"><a class="btn btn-gold" href="registro-alpha-fechada.html">🌸 Registro de interesse da Alpha</a></div>
+  </div></section>
+
 <section style="padding-top:0"><div class="wrap">
   ${secHead("Quem testa","O que o tester <em>espera</em>","A Alpha Fechada é um teste de verdade: o jogo ainda está crescendo, e quem entra ajuda a deixá-lo pronto.")}
   <div class="grid g3">
-    ${[["🧪","Jogar antes de todo mundo","Acesso antecipado à Alpha Fechada V.0.1.0, com as 40 cartas, as arenas e os sistemas do reino."],
+    ${[["🧪","Jogar antes de todo mundo","Chance de testar a Alpha Fechada em desenvolvimento, com o catálogo atual de 55 cartas, arenas e sistemas do reino."],
        ["💬","Contar o que viu","Erros, travamentos e desequilíbrios: o retorno dos testadores vira correção na próxima versão."],
        ["👑","Selo de quem testou","Quem participa da Alpha carrega a marca dos primeiros guardiões do Coração Sakura."]].map(function(c){
       return '<article class="card"><div class="body"><div class="icon" style="margin-bottom:14px">'+c[0]+'</div><h3>'+c[1]+'</h3><p>'+c[2]+'</p></div></article>'}).join("")}
@@ -1136,7 +1193,7 @@ PAGES.registro=function(){return `
   ${secHead("Perguntas frequentes","Antes de <em>se registrar</em>")}
   <div class="faq">
     <details><summary>Funciona no celular?</summary><p>Sim. O AnimeX Royal é feito em HTML5 e roda direto no navegador do celular — e também no computador. A experiência é pensada primeiro para mobile e otimizada para aparelhos intermediários.</p></details>
-    <details><summary>Precisa baixar ou instalar?</summary><p>Não nesta fase: é só abrir pelo navegador, sem instalação. O download continua “em breve” e será anunciado nas notícias quando existir.</p></details>
+    <details><summary>Precisa baixar ou instalar?</summary><p>Não nesta fase: é só abrir pelo navegador, sem instalação. Não há download público anunciado; qualquer acesso novo será avisado nas notícias quando existir de verdade.</p></details>
     <details><summary>O registro já é minha conta no jogo?</summary><p>Não. O registro aberto em 19/12/2026 é uma lista de interesse para testers da Alpha Fechada — não é conta nem login. A conta do jogo é uma etapa separada, para depois.</p></details>
     <details><summary>Todo mundo que se registrar entra na Alpha?</summary><p>Não é garantido para todos: a Alpha Fechada tem vagas limitadas de teste. Registrar o interesse coloca você na lista, e os chamados serão avisados quando as vagas abrirem.</p></details>
     <details><summary>Quando abre o registro?</summary><p>Desde <b>19/12/2026</b>, pelo botão de registro deste site, que abre a página separada de registro de interesse.</p></details>
@@ -1162,14 +1219,16 @@ function mount(page){
   }
   if(page==="cartas"){
     var grid=document.getElementById("all-cards"),empty=document.getElementById("cards-empty");
-    var all=PERSONAGENS.map(function(n){return{name:n,file:n.toLowerCase(),type:"Personagem",note:NOTAS[n]}})
-      .concat(PODERES.map(function(p){return{name:p[0],file:p[1],type:"Poder",note:"Carta de poder oficial do AnimeX Royal — efeito e custo de Mana Sakura no detalhe da carta no jogo."}}));
+    var all=DESTAQUES_CARTAS.map(function(c){return{name:c[0],icon:c[1],type:c[2],note:c[3],filter:"destaque"}})
+      .concat(PODERES_ATUAIS.map(function(c){return{name:c[0],icon:c[1],type:c[2],note:c[3],filter:"poder"}}))
+      .concat(DEUSES.map(function(d){return{name:d[0],icon:"👑",type:"GOD bloqueada",note:d[2]+". Carta GOD fora da Alpha; dinâmica ainda não liberada.",filter:"god"}}));
     var filter="todos",query="";
     function render(){grid.innerHTML="";var shown=0;
       all.forEach(function(c){
-        if(filter!=="todos"&&c.type.toLowerCase()!==filter)return;
+        if(filter==="todos"&&c.filter==="god")return;
+        if(filter!=="todos"&&c.filter!==filter)return;
         if(query&&c.name.toLowerCase().indexOf(query)<0)return;
-        grid.appendChild(gameCard(c.name,c.file,c.type,c.note));shown++});
+        grid.appendChild(el('<article class="text-card"><div class="icon">'+c.icon+'</div><small>'+esc(c.type)+'</small><h3>'+esc(c.name)+'</h3><p>'+esc(c.note)+'</p></article>'));shown++});
       empty.style.display=shown?"none":"block"}
     document.querySelectorAll("#card-filters button").forEach(function(b){
       b.onclick=function(){document.querySelectorAll("#card-filters button").forEach(function(x){x.classList.remove("on")});
@@ -1177,7 +1236,7 @@ function mount(page){
     document.getElementById("card-search").addEventListener("input",function(e){query=e.target.value.trim().toLowerCase();render()});
     render();
     var gg=document.getElementById("god-cards");
-    DEUSES.forEach(function(d){gg.appendChild(gameCard(d[0],d[1],"GOD · Em breve",d[2]+". Carta GOD com moldura celestial — ainda não liberada na Alpha 0.1.0."))});
+    DEUSES.forEach(function(d){gg.appendChild(gameCard(d[0],d[1],"GOD bloqueada",d[2]+". Carta GOD fora da Alpha; dinâmica ainda não liberada."))});
   }
   if(page==="arenas"){
     var ag=document.getElementById("arenas-grid");
@@ -1189,7 +1248,7 @@ function mount(page){
         '<div class="body"><h3>'+a[1]+'</h3><p>'+a[4]+'</p><span class="trophy">🏆 '+a[3]+'</span></div></article>'));
       }else{
         ag.appendChild(el('<article class="card arena'+(final?' arena-final':'')+'"><div class="arena-num">'+a[0].replace("Arena ","")+'</div>'+
-        '<div class="arena-soon">'+(final?'Arena final · Cristal Negro':'Arte em breve')+'</div>'+
+        '<div class="arena-soon">'+(final?'Arena final · Cristal Negro':'Arte da arena')+'</div>'+
         '<div class="body" style="text-align:center"><h3>'+a[1]+'</h3><p>'+a[4]+'</p><span class="trophy">🏆 '+a[3]+'</span></div></article>'));
       }});
     var aa=document.getElementById("arenas-all");
@@ -1219,7 +1278,7 @@ burger.onclick=function(){var open=tabsEl.classList.toggle("open");burger.setAtt
 var ALIASES={"o-jogo":"sobre","ojogo":"sobre","jogo":"sobre","video":"gameplay","videos":"gameplay",
   "personagens":"cartas","eventos":"noticias","suporte":"comunidade","inicio":"inicio","home":"inicio",
   "comojogar":"como-jogar","tutorial":"modos","online":"modos","faq":"registro","alpha":"registro",
-  "avatares":"visual","molduras":"visual","banners":"visual"};
+  "avatares":"visual","molduras":"visual","banners":"visual","lobby":"lobby-mecanicas","mecanicas":"lobby-mecanicas","mecânicas":"lobby-mecanicas"};
 function go(page){
   page=ALIASES[page]||page;
   if(!PAGES[page])page="inicio";
