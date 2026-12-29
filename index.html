@@ -64,6 +64,8 @@ nav.tabs button.tab-registro.on{color:#2a1a00}
 .alpha-strip{background:linear-gradient(90deg,#2a0f4a,#4c1d95,#2a0f4a);border-bottom:1px solid var(--line2);text-align:center;
   font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#e9d5ff;padding:7px 12px;position:relative;z-index:2}
 .alpha-strip b{color:var(--gold)}
+.alpha-strip a{display:inline-block;margin-left:10px;background:linear-gradient(90deg,#f472b6,#a855f7);color:#fff;font-weight:800;padding:6px 16px;border-radius:999px;text-decoration:none;letter-spacing:.08em;box-shadow:0 4px 18px rgba(244,114,182,.5)}
+.alpha-strip a:hover{filter:brightness(1.12)}
 /* ---------- pages ---------- */
 .page{display:none;animation:fade .45s ease}
 .page.on{display:block}
@@ -358,7 +360,7 @@ footer{border-top:1px solid var(--line);background:#050209;position:relative;z-i
   </div>
   <nav class="tabs" id="tabs" aria-label="Abas do site"></nav>
 </header>
-<div class="alpha-strip">Alpha Fechada em desenvolvimento — acesso restrito aos participantes autorizados dos testes · <b>Registro de interesse aberto desde 19/12/2026</b></div>
+<div class="alpha-strip">Alpha Fechada em desenvolvimento · <b>Registro de interesse aberto</b> <a href="registro-alpha-fechada.html">🌸 REGISTRAR NA ALPHA</a></div>
 
 <main id="app"></main>
 
@@ -478,7 +480,8 @@ function downloadMsg(){
   '<img class="logo" data-asset="__AX79__" alt="AnimeX Royal">'+
   '<div class="seal"><small>AnimeX Royal</small><b>ALPHA FECHADA</b><span>Em desenvolvimento</span></div>'+
   '<h3>Acesso à Alpha</h3><p>O AnimeX Royal está em Alpha Fechada e desenvolvimento. Não há download público nem data pública fechada anunciada. Quem quiser testar pode deixar o registro de interesse.</p>'+
-  '<button class="btn btn-gold" onclick="go(\'noticias\');closeOverlay()">Ver notícias</button></div>');
+  '<a class="btn btn-gold" href="registro-alpha-fechada.html" style="display:block;text-align:center;text-decoration:none;margin-bottom:10px">🌸 Registrar na Alpha</a>'+
+  '<button class="btn btn-ghost" onclick="go(\'noticias\');closeOverlay()">Ver notícias</button></div>');
 }
 function registroMsg(){
   openOverlay('<div class="modal"><button class="x" aria-label="Fechar">✕</button>'+
