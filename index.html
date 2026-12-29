@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
+<meta http-equiv="Cache-Control" content="no-cache">
+<!-- acesso-alpha-registro-direto 2026-12-29 -->
 <link rel="icon" href="__AX94__">
 <title>AnimeX Royal — Site Oficial</title>
 <meta name="description" content="Site oficial do AnimeX Royal: batalha de cartas em tempo real, 55 cartas no catálogo atual, Tutorial + 20 arenas, história da Sakura, lobby, mecânicas e registro de interesse da Alpha Fechada aberto desde 19/12/2026.">
@@ -380,7 +382,7 @@ footer{border-top:1px solid var(--line);background:#050209;position:relative;z-i
       <button data-go="registro">ABERTO REGISTROS — 19/12/2026</button>
       <button data-go="noticias">Notícias da Alpha</button>
       <button data-go="lobby-mecanicas">Lobby e Mecânicas</button>
-      <button onclick="location.href='registro-alpha-fechada.html'">Acesso à Alpha</button>
+      <a href="registro-alpha-fechada.html">Acesso à Alpha</a>
     </div>
   </div>
   <div class="copy">© 2026 AnimeX Royal · Alpha Fechada em desenvolvimento · Desenvolvimento KRAZION STUDIOS</div>
@@ -475,22 +477,6 @@ function openOverlay(html){obox.innerHTML=html;fixAssets(obox);overlay.classList
 function closeOverlay(){overlay.classList.remove("on");obox.innerHTML=""}
 overlay.addEventListener("click",function(e){if(e.target===overlay)closeOverlay()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeOverlay()});
-function downloadMsg(){
-  openOverlay('<div class="modal"><button class="x" aria-label="Fechar">✕</button>'+
-  '<img class="logo" data-asset="__AX79__" alt="AnimeX Royal">'+
-  '<div class="seal"><small>AnimeX Royal</small><b>ALPHA FECHADA</b><span>Em desenvolvimento</span></div>'+
-  '<h3>Acesso à Alpha</h3><p>O AnimeX Royal está em Alpha Fechada e desenvolvimento. Não há download público nem data pública fechada anunciada. Quem quiser testar pode deixar o registro de interesse.</p>'+
-  '<a class="btn btn-gold" href="registro-alpha-fechada.html" style="display:block;text-align:center;text-decoration:none;margin-bottom:10px">🌸 Registrar na Alpha</a>'+
-  '<button class="btn btn-ghost" onclick="go(\'noticias\');closeOverlay()">Ver notícias</button></div>');
-}
-function registroMsg(){
-  openOverlay('<div class="modal"><button class="x" aria-label="Fechar">✕</button>'+
-  '<img class="logo" data-asset="__AX79__" alt="AnimeX Royal">'+
-  '<div class="seal"><small>AnimeX Royal</small><b>ALPHA FECHADA</b><span>Registro aberto 19/12/2026 · Alpha: sem data pública fechada</span></div>'+
-  '<h3>Registro de interesse</h3><p>Em <b>19/12/2026</b> abriu o registro de interesse para testers da Alpha Fechada (sem data pública fechada): a lista de quem quer participar dos testes. Não é conta nem login no jogo.</p>'+
-  '<p style="font-size:13.5px">Registro aberto 19/12/2026 · Alpha Fechada sem data pública fechada.</p>'+
-  '<button class="btn btn-gold" onclick="closeOverlay()">Entendi</button></div>');
-}
 function lightbox(src,title){
   openOverlay('<figure class="lightbox" style="margin:0"><button class="x" aria-label="Fechar">✕</button>'+
   '<img src="'+src+'" alt="'+esc(title)+'"><figcaption>'+esc(title)+'</figcaption></figure>');
@@ -533,7 +519,7 @@ PAGES.inicio=function(){return `
   <h1>Batalhas que <span class="g">florescem</span>,<br>reinos que <span class="p">caem</span></h1>
   <p class="lead">Estratégia em tempo real no Arquipélago das Sakuras: monte seu deck de 8, invoque heróis com Mana Sakura, derrube as torres inimigas e avance com Sakura, Ayumi e Akira contra os sussurros de Nocthar.</p>
   <div class="hero-ctas">
-    <button class="btn btn-gold" onclick="location.href='registro-alpha-fechada.html'">🧪 Acesso à Alpha</button>
+    <a class="btn btn-gold" href="registro-alpha-fechada.html" style="text-decoration:none">🧪 Acesso à Alpha</a>
     <button class="btn btn-ghost" onclick="go('sobre')">Conhecer o jogo ✦</button>
     <button class="btn btn-ghost" onclick="go('como-jogar')">Como jogar ⚔</button>
   </div>
@@ -905,7 +891,7 @@ PAGES.noticias=function(){return `
   <div class="cta-band" style="margin-top:44px">
     <h2>Alpha Fechada em desenvolvimento</h2>
     <p>O jogo segue em Alpha Fechada e desenvolvimento: catálogo atual de 55 cartas, 21 arenas, história reorganizada, lobby, mecânicas e vídeos oficiais no YouTube. Sem data pública fechada para as próximas etapas.</p>
-    <button class="btn btn-gold" onclick="location.href='registro-alpha-fechada.html'">🧪 Acesso à Alpha</button>
+    <a class="btn btn-gold" href="registro-alpha-fechada.html" style="text-decoration:none">🧪 Acesso à Alpha</a>
   </div>
 </div></section>`};
 
@@ -951,7 +937,7 @@ PAGES.download=function(){return `
     <div class="seal"><small>AnimeX Royal</small><b>ALPHA FECHADA</b><span>Em desenvolvimento</span></div>
     <h2>Acesso à Alpha Fechada</h2>
     <p>O AnimeX Royal está em Alpha Fechada e desenvolvimento. Não há download público nem data pública fechada anunciada. O caminho oficial agora é o registro de interesse para testers.</p>
-    <button class="btn btn-gold" onclick="location.href='registro-alpha-fechada.html'">🧪 Acesso à Alpha</button>
+    <a class="btn btn-gold" href="registro-alpha-fechada.html" style="text-decoration:none">🧪 Acesso à Alpha</a>
   </div>
 </div></section>
 <section style="padding-top:0"><div class="wrap">
@@ -1258,6 +1244,7 @@ var ALIASES={"o-jogo":"sobre","ojogo":"sobre","jogo":"sobre","video":"gameplay",
   "comojogar":"como-jogar","tutorial":"modos","online":"modos","faq":"registro","alpha":"registro",
   "avatares":"visual","molduras":"visual","banners":"visual","lobby":"lobby-mecanicas","mecanicas":"lobby-mecanicas","mecânicas":"lobby-mecanicas"};
 function go(page){
+  if(page==="download"||page==="acesso-alpha"||page==="acesso-a-alpha"){location.href="registro-alpha-fechada.html";return}
   page=ALIASES[page]||page;
   if(!PAGES[page])page="inicio";
   app.innerHTML='<div class="page on">'+PAGES[page]()+'</div>';fixAssets(app);
